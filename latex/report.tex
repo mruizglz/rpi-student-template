@@ -1,0 +1,100 @@
+% =====================================================================
+%  MEMORIA DEL TRABAJO
+%  Compila con pdfLaTeX + Biber (Overleaf lo hace solo).
+%  Tus datos van en config/metadata.tex; el texto, en report/*.tex
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\input{config/metadata}
+\input{config/common}
+
+\usepackage[margin=25mm,footskip=12mm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{environ}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage[spanish,nameinlink]{cleveref}
+\hypersetup{colorlinks=true, linkcolor=upmazul, urlcolor=upmazul, citecolor=upmverde,
+  pdftitle={\titulotrabajo}, pdfauthor={\autor}}
+
+% --- Pie de página: cada página dice de qué commit sale -------------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{gris}\autor}
+\fancyfoot[C]{\footnotesize\color{gris}\thepage}
+\fancyfoot[R]{\footnotesize\color{gris}Versión: \texttt{\versiongit}}
+
+% --- Recuadros de instrucciones (se ocultan con \instruccionesfalse) ------
+\NewEnviron{instrucciones}{%
+  \ifinstrucciones
+    \begin{tcolorbox}[colback=upmazul!6, colframe=upmazul, boxrule=0.6pt, arc=2mm,
+      fonttitle=\bfseries\small, title=Instrucciones (bórralas o ponlas a false en metadata.tex),
+      fontupper=\small]
+      \BODY
+    \end{tcolorbox}
+  \fi}
+
+% \pendiente{...}: texto que todavía tienes que escribir (sale en rojo)
+\newcommand{\pendiente}[1]{\textcolor{red!70!black}{\textbf{[Pendiente:} #1\textbf{]}}}
+
+% \evidencia{fichero}{pie}{etiqueta}: figura tuya de figures/own/.
+% Si el fichero aún no existe, pone una imagen de ejemplo y lo avisa.
+\newcommand{\evidencia}[3]{%
+  \begin{figure}[H]\centering
+    \IfFileExists{figures/own/#1}
+      {\includegraphics[width=0.85\linewidth,height=0.4\textheight,keepaspectratio]{figures/own/#1}}
+      {\includegraphics[width=0.5\linewidth]{example-image}\\[2pt]
+       \pendiente{añade \fichero{figures/own/#1}}}
+    \caption{#2}\label{#3}
+  \end{figure}}
+
+% \diagrama{nombre}{pie}{etiqueta}: un diagrama del curso (figures/course/)
+\newcommand{\diagrama}[3]{%
+  \begin{figure}[H]\centering
+    \includegraphics[width=\linewidth]{figures/course/#1}
+    \caption{#2}\label{#3}
+  \end{figure}}
+
+\begin{document}
+
+% --------------------------------------------------------------- Portada
+\begin{titlepage}
+  \centering
+  {\large\color{gris}\asignatura\par}
+  {\small\color{gris}\centro\par}
+  \vspace{35mm}
+  {\Huge\bfseries\color{tinta}\titulotrabajo\par}
+  \vspace{6mm}
+  {\Large\color{gris}\subtitulotrabajo\par}
+  \vspace{30mm}
+  {\Large \autor\par}
+  {\normalsize \texttt{\correo}\par}
+  {\normalsize \grupo\ \textbullet\ \curso\par}
+  \vfill
+  \begin{tabular}{@{}ll@{}}
+    Repositorio: & \url{\repositorio} \\
+    Versión:     & \texttt{\versiongit} \\
+    Fecha:       & \fechagit \\
+  \end{tabular}
+\end{titlepage}
+
+\input{report/00-resumen}
+\tableofcontents
+\newpage
+
+\input{report/01-introduccion}
+\input{report/02-sistema}
+\input{report/03-labs}
+\input{report/04-aplicacion}
+\input{report/05-validacion}
+\input{report/06-problemas}
+\input{report/07-conclusiones}
+
+\printbibliography[heading=bibintoc, title={Referencias}]
+
+\appendix
+\input{report/A-trazabilidad}
+
+\end{document}

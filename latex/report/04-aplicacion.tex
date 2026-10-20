@@ -1,0 +1,28 @@
+\section{Aplicación de adquisición}\label{sec:aplicacion}
+
+\begin{instrucciones}
+Describe tu programa del acelerómetro como lo haría un ingeniero que tiene que
+mantenerlo: estructura, decisiones de diseño y cómo se compila. Incluye solo los
+fragmentos de código que expliques en el texto; el código completo está en el
+repositorio (\fichero{src/accel-mpu/}).
+\end{instrucciones}
+
+\subsection{Diseño}
+
+\pendiente{estructura del programa: inicialización del sensor, bucle de lectura,
+conversión a unidades físicas y salida.}
+
+\subsection{Acceso al sensor}
+
+\begin{lstlisting}[language=C, caption={Lectura de los registros de aceleración (ejemplo a sustituir por tu código).}, label={lst:lectura}]
+int fd = open("/dev/i2c-1", O_RDWR);
+ioctl(fd, I2C_SLAVE, 0x68);
+/* ... */
+\end{lstlisting}
+
+\pendiente{explica el \cref{lst:lectura}.}
+
+\subsection{Conversión a unidades físicas}
+
+\pendiente{de la lectura en bruto a \si{\metre\per\second\squared} o a \emph{g}:
+escala del sensor y corrección del offset.}

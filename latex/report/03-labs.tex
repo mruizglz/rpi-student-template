@@ -1,0 +1,103 @@
+\section{Desarrollo por laboratorios}\label{sec:labs}
+
+\begin{instrucciones}
+Una subsección por laboratorio, siempre con la misma estructura:
+\begin{enumerate}
+  \item \textbf{Objetivo}: una o dos frases.
+  \item \textbf{Qué he hecho}: los pasos importantes, no todos. Incluye las órdenes
+        clave en un bloque \texttt{lstlisting} y explica por qué, no solo qué.
+  \item \textbf{Evidencia}: una captura o fotografía (en \fichero{figures/own/}) o
+        la salida de una orden que demuestre que funciona.
+  \item \textbf{Trazabilidad}: la línea \texttt{\textbackslash infotag\{labN\}} escribe sola el
+        commit y la fecha del tag; no la cambies.
+\end{enumerate}
+Las capturas de pantalla de texto (consola) es mejor copiarlas como texto en un
+\texttt{lstlisting}: se leen mejor y ocupan menos.
+\end{instrucciones}
+
+% ------------------------------------------------------------------- Lab 0
+\subsection{Lab 0: terminal y git}
+
+\paragraph{Objetivo.} \pendiente{objetivo del lab.}
+
+\paragraph{Qué he hecho.} \pendiente{qué aprendiste del flujo add, commit, push.}
+
+\paragraph{Trazabilidad.} \infotag{lab0}.
+
+% ------------------------------------------------------------------- Lab 1
+\subsection{Lab 1: Raspberry Pi OS y el sensor}
+
+\paragraph{Objetivo.} \pendiente{objetivo del lab.}
+
+\paragraph{Qué he hecho.} \pendiente{cómo habilitaste el bus I\textsuperscript{2}C y
+comprobaste el sensor.}
+
+\begin{lstlisting}[language=consola, caption={Detección del sensor en el bus 1.}, label={lst:i2cdetect}]
+$ i2cdetect -y 1
+# pega aquí la salida real de tu placa
+\end{lstlisting}
+
+\paragraph{Evidencia.} \pendiente{explica el \cref{lst:i2cdetect}: en qué dirección
+aparece el sensor y por qué.}
+
+\paragraph{Trazabilidad.} \infotag{lab1}.
+
+% ------------------------------------------------------------------- Lab 2
+\subsection{Lab 2: primera imagen con Buildroot}
+
+\paragraph{Objetivo.} \pendiente{objetivo del lab.}
+
+\paragraph{Qué he hecho.} \pendiente{configuración de partida, compilación y
+grabación de la tarjeta.}
+
+\evidencia{lab2-arranque.png}{Arranque del sistema en la consola serie.}{fig:lab2-arranque}
+
+\paragraph{Evidencia.} \pendiente{describe qué se ve en la \cref{fig:lab2-arranque}.}
+
+\paragraph{Trazabilidad.} \infotag{lab2}.
+
+% ------------------------------------------------------------------- Lab 3
+\subsection{Lab 3: personalización y red}
+
+\paragraph{Objetivo.} \pendiente{objetivo del lab.}
+
+\paragraph{Qué he hecho.} \pendiente{cada cambio de configuración y su commit.
+Muestra al menos un \orden{git diff} del defconfig.}
+
+\begin{lstlisting}[language=diff, caption={Un cambio en el defconfig visto con git diff.}]
++BR2_TARGET_GENERIC_HOSTNAME="rpi01"
+\end{lstlisting}
+
+\paragraph{Trazabilidad.} \infotag{lab3}.
+
+% ------------------------------------------------------------------- Lab 4
+\subsection{Lab 4: compilación cruzada y depuración}
+
+\paragraph{Objetivo.} \pendiente{objetivo del lab.}
+
+\paragraph{Qué he hecho.} \pendiente{cómo compilaste, desplegaste y depuraste
+con gdbserver.}
+
+\evidencia{lab4-depuracion.png}{Sesión de depuración remota en VS Code.}{fig:lab4-depuracion}
+
+\paragraph{Trazabilidad.} \infotag{lab4}.
+
+% ------------------------------------------------------------------- Lab 5
+\subsection{Lab 5: la aplicación como paquete de Buildroot}
+
+\paragraph{Objetivo.} \pendiente{objetivo del lab.}
+
+\paragraph{Qué he hecho.} \pendiente{explica tu receta \fichero{accel-mpu.mk}
+línea a línea.}
+
+\paragraph{Trazabilidad.} \infotag{lab5}.
+
+% ------------------------------------------------------------------- Lab 6
+\subsection{Lab 6: configuración del núcleo}
+
+\paragraph{Objetivo.} \pendiente{objetivo del lab.}
+
+\paragraph{Qué he hecho.} \pendiente{qué opción del núcleo cambiaste, por qué y
+cómo comprobaste que estaba activa.}
+
+\paragraph{Trazabilidad.} \infotag{lab6}.

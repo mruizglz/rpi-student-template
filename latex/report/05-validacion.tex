@@ -1,0 +1,28 @@
+\section{Pruebas y resultados}\label{sec:validacion}
+
+\begin{instrucciones}
+Demuestra que el sistema funciona con datos. Para cada prueba: qué hiciste, qué
+esperabas y qué obtuviste. Usa tablas para comparar y figuras para series de
+datos. Indica siempre las unidades.
+\end{instrucciones}
+
+\begin{table}[H]\centering
+  \caption{Resumen de pruebas.}\label{tab:pruebas}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Prueba & Resultado esperado & Resultado obtenido \\
+    \midrule
+    Arranque desde microSD          & Prompt de login en la consola serie & \pendiente{} \\
+    Red cableada / Wi-Fi            & Dirección IP por DHCP              & \pendiente{} \\
+    Lectura del sensor en reposo    & $\approx$\,\SI{1}{g} en el eje vertical & \pendiente{} \\
+    Arranque automático de la app   & Se inicia sin intervención         & \pendiente{} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\pendiente{comenta los resultados de la \cref{tab:pruebas}.}
+
+\subsection{Tamaño del sistema}
+
+\pendiente{tamaño de \fichero{rootfs.ext4} y de \fichero{Image}, y tiempo de
+arranque hasta el prompt. Compáralo con Raspberry Pi OS.}

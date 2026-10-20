@@ -1,0 +1,58 @@
+name: Memoria y presentación
+
+# Compiles latex/report.tex and latex/slides.tex on every change.
+# On a lab* or entrega* tag it also publishes both PDFs in a GitHub Release,
+# named after the tag, so each submitted PDF matches exactly one commit.
+on:
+  push:
+    branches: [main]
+    paths: ['latex/**', 'scripts/latex-*.sh', '.github/workflows/latex.yml']
+    tags: ['lab*', 'entrega*']
+  pull_request:
+    paths: ['latex/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0        # full history and tags, needed by git describe
+          submodules: false     # Buildroot is not needed to build the PDFs
+
+      - name: Write git version into latex/generated/
+        run: scripts/latex-build-info.sh
+
+      - name: Compile with latexmk (pdfLaTeX + Biber)
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: latex
+          root_file: |
+            report.tex
+            slides.tex
+
+      - name: Name the PDFs after the version
+        id: names
+        run: |
+          v="$(git describe --tags --always --dirty)"
+          mkdir -p out
+          cp latex/report.pdf "out/memoria-$v.pdf"
+          cp latex/slides.pdf "out/presentacion-$v.pdf"
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdf-${{ steps.names.outputs.version }}
+          path: out/*.pdf
+          if-no-files-found: error
+
+      - name: Publish PDFs in the tag's release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: out/*.pdf
+          fail_on_unmatched_files: true

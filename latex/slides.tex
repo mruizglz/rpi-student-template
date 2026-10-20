@@ -1,0 +1,170 @@
+% =====================================================================
+%  PRESENTACIÓN DEL TRABAJO (Beamer, 16:9)
+%  Compila con pdfLaTeX + Biber. Tus datos van en config/metadata.tex
+%  Guía: unas 10 diapositivas para 10 minutos. Una idea por diapositiva.
+% =====================================================================
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\input{config/metadata}
+\input{config/common}
+
+% --- Estilo sobrio con los colores del curso ------------------------------
+\usetheme{default}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{structure}{fg=upmazul}
+\setbeamercolor{frametitle}{fg=tinta}
+\setbeamercolor{normal text}{fg=tinta}
+\setbeamercolor{block title}{fg=white,bg=upmazul}
+\setbeamercolor{block body}{bg=upmazul!6}
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{frametitle}{\vspace*{4mm}\insertframetitle\par\vspace{-1mm}%
+  {\color{upmazul}\rule{18mm}{1.2pt}}}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox to\paperwidth{\hspace{6mm}\color{gris}\scriptsize
+    \autor\hfill\texttt{\versiongit}\hspace{4mm}\insertframenumber/\inserttotalframenumber\hspace{6mm}}%
+  \vspace{3mm}}
+
+% Recuadro de instrucciones dentro de una diapositiva (se oculta con \instruccionesfalse)
+\newcommand{\instruccion}[1]{\ifinstrucciones
+  {\setbeamercolor{block title}{fg=white,bg=gitnaranja}%
+   \setbeamercolor{block body}{bg=gitnaranja!8}%
+   \begin{block}{Instrucciones}\scriptsize #1\end{block}}\fi}
+\newcommand{\pendiente}[1]{\textcolor{red!70!black}{\textbf{[Pendiente:} #1\textbf{]}}}
+
+% \foto{fichero}{alto}: imagen tuya de figures/own/ o una de ejemplo
+\newcommand{\foto}[2]{\IfFileExists{figures/own/#1}
+  {\includegraphics[height=#2,keepaspectratio]{figures/own/#1}}
+  {\includegraphics[height=#2]{example-image}}}
+
+\title{\titulotrabajo}
+\subtitle{\subtitulotrabajo}
+\author{\autor}
+\institute{\asignatura\ \textbullet\ \grupo\ \textbullet\ \curso}
+\date{\fechagit}
+
+\begin{document}
+
+% ------------------------------------------------------------------- 1
+\begin{frame}[plain]
+  \vspace{8mm}
+  {\color{gris}\small\asignatura\par}
+  \vspace{6mm}
+  {\huge\bfseries\titulotrabajo\par}
+  \vspace{3mm}
+  {\large\color{gris}\subtitulotrabajo\par}
+  \vspace{12mm}
+  {\large\autor\par}
+  {\small\color{gris}\grupo\ \textbullet\ \curso\par}
+  \vfill
+  {\scriptsize\color{gris}\url{\repositorio}\ \textbullet\ versión \texttt{\versiongit}\par}
+  \vspace{4mm}
+\end{frame}
+
+% ------------------------------------------------------------------- 2
+\begin{frame}{Objetivo}
+  \instruccion{Una frase con el objetivo y, como mucho, tres puntos. Es la
+  diapositiva que el tribunal recordará: di qué has construido.}
+  \begin{itemize}
+    \item \pendiente{qué sistema has construido}
+    \item \pendiente{qué hace la aplicación}
+    \item \pendiente{qué has demostrado}
+  \end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------- 3
+\begin{frame}{Arquitectura}
+  \instruccion{Puedes usar un diagrama del curso. Explica de palabra cada caja; no
+  leas la diapositiva.}
+  \centering
+  \includegraphics[height=0.62\textheight]{figures/course/00-overview-host-target}
+\end{frame}
+
+% ------------------------------------------------------------------- 4
+\begin{frame}{Cómo se genera el sistema}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \instruccion{Las decisiones importantes de tu configuración y por qué.}
+      \begin{itemize}
+        \item Buildroot 2026.08, fijado como submódulo
+        \item \pendiente{decisión 1}
+        \item \pendiente{decisión 2}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \includegraphics[height=0.6\textheight]{figures/course/04-buildroot-pipeline}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------- 5
+\begin{frame}[fragile]{La aplicación}
+  \instruccion{El fragmento de código más interesante, no todo el programa.}
+\begin{lstlisting}[language=C]
+int fd = open("/dev/i2c-1", O_RDWR);
+ioctl(fd, I2C_SLAVE, 0x68);
+/* sustituye por tu código */
+\end{lstlisting}
+  \pendiente{qué hace y por qué está escrito así}
+\end{frame}
+
+% ------------------------------------------------------------------- 6
+\begin{frame}{Resultados}
+  \instruccion{Datos reales: una gráfica, una tabla o una foto del sistema
+  funcionando. Indica siempre las unidades.}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \centering\foto{resultados.png}{0.6\textheight}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{itemize}
+        \item \pendiente{resultado 1}
+        \item \pendiente{resultado 2}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------- 7
+\begin{frame}{Demostración}
+  \instruccion{Si haces la demo en directo, ten esta diapositiva como plan B
+  con capturas.}
+  \centering\foto{demo.png}{0.65\textheight}
+\end{frame}
+
+% ------------------------------------------------------------------- 8
+\begin{frame}{Problemas y cómo los resolví}
+  \instruccion{Dos problemas como máximo, con síntoma, causa y solución.}
+  \begin{block}{\pendiente{problema 1}}
+    \pendiente{causa y solución}
+  \end{block}
+  \begin{block}{\pendiente{problema 2}}
+    \pendiente{causa y solución}
+  \end{block}
+\end{frame}
+
+% ------------------------------------------------------------------- 9
+\begin{frame}{Conclusiones}
+  \begin{itemize}
+    \item \pendiente{objetivo cumplido / no cumplido}
+    \item \pendiente{lo que mejoraría}
+    \item \pendiente{lo que he aprendido}
+  \end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------- 10
+\begin{frame}{Trazabilidad}
+  \small
+  Todo lo presentado está en \url{\repositorio}.\par\medskip
+  \begin{tabular}{@{}ll@{}}
+    Versión de esta presentación & \texttt{\versiongit} \\
+    Laboratorio 5 & \infotag{lab5} \\
+    Laboratorio 6 & \infotag{lab6} \\
+  \end{tabular}
+  \par\bigskip
+  {\Large\bfseries ¿Preguntas?}
+\end{frame}
+
+\end{document}

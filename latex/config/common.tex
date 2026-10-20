@@ -1,0 +1,88 @@
+% =====================================================================
+%  Paquetes y macros comunes a la memoria y a la presentación.
+%  No hace falta tocar este fichero.
+% =====================================================================
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{siunitx}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{references.bib}
+
+\graphicspath{{figures/}{figures/course/}{figures/own/}}
+\sisetup{output-decimal-marker={,}}
+
+% --- Colores (los mismos que los diagramas del curso) -----------------
+\definecolor{upmazul}{HTML}{2F6DB5}
+\definecolor{upmverde}{HTML}{2E7D4F}
+\definecolor{gitnaranja}{HTML}{C26A12}
+\definecolor{tinta}{HTML}{1F2937}
+\definecolor{gris}{HTML}{6B7280}
+\definecolor{fondocodigo}{HTML}{F4F4F5}
+
+% --- Versión de git ------------------------------------------------------
+% generated/build-info.tex lo crea scripts/latex-build-info.sh (y GitHub
+% Actions) con el resultado de "git describe". Si no existe, el PDF indica
+% que es un borrador sin versión.
+\IfFileExists{generated/build-info.tex}{\input{generated/build-info.tex}}{%
+  \newcommand{\versiongit}{borrador (compilado sin información de git)}%
+  \newcommand{\fechagit}{\today}%
+}
+
+% --- Código fuente ------------------------------------------------------
+\lstdefinestyle{curso}{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{fondocodigo},
+  frame=single, rulecolor=\color{gris!40},
+  framesep=4pt, xleftmargin=6pt, xrightmargin=6pt,
+  breaklines=true, breakatwhitespace=false,
+  keywordstyle=\color{upmazul}\bfseries,
+  commentstyle=\color{gris}\itshape,
+  stringstyle=\color{upmverde},
+  showstringspaces=false, columns=fullflexible, keepspaces=true,
+  upquote=true,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1,
+}
+\lstset{style=curso}
+\lstdefinelanguage{consola}{
+  morekeywords={make,git,sudo,ssh,scp,cat,ls,cd,i2cdetect,picocom,ip,ping},
+  sensitive=true, morecomment=[l]{\#\ },
+}
+
+% --- Macros útiles --------------------------------------------------------
+% \fichero{ruta}  -> nombre de fichero o carpeta
+% \orden{texto}   -> orden de consola dentro del texto
+% \etiqueta{lab3} -> tag de git
+\newcommand{\fichero}[1]{\texttt{#1}}
+\newcommand{\orden}[1]{\texttt{#1}}
+\newcommand{\etiqueta}[1]{\textcolor{gitnaranja}{\texttt{#1}}}
+
+% --- Tags de los labs ------------------------------------------------------
+% generated/tags.tex contiene una línea \settag{labN}{commit}{fecha} por cada
+% tag del repositorio. \infotag{lab3} escribe su commit y su fecha, o avisa
+% si ese tag todavía no existe.
+\newcommand{\settag}[3]{%
+  \expandafter\def\csname tagcommit-#1\endcsname{#2}%
+  \expandafter\def\csname tagfecha-#1\endcsname{#3}}
+\IfFileExists{generated/tags.tex}{\input{generated/tags.tex}}{}
+\newcommand{\infotag}[1]{%
+  \ifcsname tagcommit-#1\endcsname
+    Tag \etiqueta{#1}, commit \texttt{\csname tagcommit-#1\endcsname},
+    \csname tagfecha-#1\endcsname%
+  \else
+    Tag \etiqueta{#1}: \textcolor{red!70!black}{todavía no existe en el repositorio}%
+  \fi}
+
+% Lenguaje "diff" para mostrar la salida de git diff en color
+\lstdefinelanguage{diff}{
+  morecomment=[f][\color{upmverde}]{+},
+  morecomment=[f][\color{red!70!black}]{-},
+  morecomment=[f][\color{gris}]{@@},
+}

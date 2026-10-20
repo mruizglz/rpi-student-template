@@ -1,0 +1,35 @@
+\section{Trazabilidad}\label{sec:trazabilidad}
+
+Este apéndice se rellena solo a partir del repositorio: no lo edites.
+
+\subsection{Versión de esta memoria}
+
+\begin{tabular}{@{}ll@{}}
+  Repositorio & \url{\repositorio} \\
+  Versión (\texttt{git describe}) & \texttt{\versiongit} \\
+  Fecha del commit & \fechagit \\
+\end{tabular}
+
+\medskip
+Si la versión termina en \texttt{-dirty}, el PDF se generó con cambios sin
+confirmar y no corresponde a ningún commit.
+
+\subsection{Tags de los laboratorios}
+
+\IfFileExists{generated/tags-table.tex}{%
+  \begin{table}[H]\centering
+    \caption{Tags del repositorio en el momento de compilar.}
+    \input{generated/tags-table.tex}
+  \end{table}}{%
+  \pendiente{compila con \fichero{scripts/latex-build-info.sh} o desde GitHub
+  Actions para obtener la tabla de tags.}}
+
+\subsection{Configuración de Buildroot}
+
+\IfFileExists{generated/upm_rpi4_defconfig}{%
+  \lstinputlisting[caption={\fichero{br2-external/configs/upm\_rpi4\_defconfig} en esta versión.}]{generated/upm_rpi4_defconfig}}{%
+  \pendiente{el defconfig se incluye al compilar con
+  \fichero{scripts/latex-build-info.sh}.}}
+
+\IfFileExists{generated/linux.fragment}{%
+  \lstinputlisting[caption={Fragmento de configuración del núcleo.}]{generated/linux.fragment}}{}

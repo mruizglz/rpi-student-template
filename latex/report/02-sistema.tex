@@ -1,0 +1,48 @@
+\section{Descripción del sistema}\label{sec:sistema}
+
+\begin{instrucciones}
+Explica la arquitectura con tus palabras: qué se ejecuta en el PC, qué en la
+Raspberry Pi y cómo se comunican. Puedes reutilizar los diagramas del curso que
+hay en \fichero{figures/course/} con \texttt{\textbackslash diagrama\{nombre\}\{pie\}\{etiqueta\}},
+pero el texto tiene que ser tuyo y referirse a la figura, por ejemplo
+\enquote{como muestra la \cref{fig:arquitectura}, \ldots}.
+\end{instrucciones}
+
+\diagrama{00-overview-host-target}{Arquitectura del entorno de trabajo: el PC
+genera el sistema y la Raspberry Pi lo ejecuta.}{fig:arquitectura}
+
+\pendiente{explica la \cref{fig:arquitectura}: papel del PC, de la Raspberry Pi
+y de los tres enlaces (tarjeta microSD, cable serie y red).}
+
+\subsection{Hardware}
+
+\begin{table}[H]\centering
+  \caption{Hardware utilizado.}\label{tab:hardware}
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Elemento & Modelo / característica \\
+    \midrule
+    Placa              & Raspberry Pi 4 Model B (BCM2711) \\
+    Memoria RAM        & \pendiente{GB} \\
+    Tarjeta microSD    & \pendiente{capacidad y clase} \\
+    Sensor             & \pendiente{modelo del acelerómetro} \\
+    Adaptador serie    & \pendiente{modelo del cable USB-TTL} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Software}
+
+\begin{table}[H]\centering
+  \caption{Versiones del software. Cópialas de tu repositorio, no de memoria.}\label{tab:software}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Componente & Versión & Dónde se comprueba \\
+    \midrule
+    Buildroot              & 2026.08 & \orden{git submodule status} \\
+    Núcleo Linux           & \pendiente{versión} & \orden{uname -r} en la placa \\
+    Cadena de compilación  & \pendiente{versión de GCC} & \orden{aarch64-linux-gcc -{}-version} \\
+    BusyBox                & \pendiente{versión} & \orden{busybox} en la placa \\
+    \bottomrule
+  \end{tabular}
+\end{table}
