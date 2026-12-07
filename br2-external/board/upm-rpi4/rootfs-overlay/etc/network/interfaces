@@ -1,0 +1,13 @@
+# Network interfaces. This file is copied to /etc/network/interfaces.
+auto lo
+iface lo inet loopback
+
+auto eth0
+iface eth0 inet dhcp
+
+# Lab 3: Wi-Fi. Uncomment after enabling wpa_supplicant and the firmware,
+# and creating etc/wpa_supplicant.conf from the .example file.
+#auto wlan0
+#iface wlan0 inet dhcp
+#	pre-up wpa_supplicant -B -iwlan0 -c/etc/wpa_supplicant.conf
+#	post-down killall -q wpa_supplicant

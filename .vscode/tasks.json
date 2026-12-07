@@ -1,0 +1,25 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Buildroot: build image", "type": "shell",
+      "command": "scripts/build.sh", "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": [] },
+    { "label": "Buildroot: menuconfig", "type": "shell",
+      "command": "scripts/build.sh menuconfig", "problemMatcher": [] },
+    { "label": "accel-mpu: cross-compile", "type": "shell",
+      "command": "make -C src/accel-mpu CC=${workspaceFolder}/output/host/bin/aarch64-linux-gcc CFLAGS='-O0 -g'",
+      "problemMatcher": ["$gcc"] },
+    { "label": "accel-mpu: copy to board and start gdbserver", "type": "shell",
+      "dependsOn": "accel-mpu: cross-compile",
+      "command": "scp src/accel-mpu/accel-mpu root@${input:boardIp}:/tmp/ && ssh root@${input:boardIp} gdbserver :2345 /tmp/accel-mpu",
+      "isBackground": true,
+      "problemMatcher": { "pattern": { "regexp": "^__never__$" },
+        "background": { "activelyMatching": true, "beginsPattern": "Process", "endsPattern": "Listening on port" } } },
+    { "label": "Flash SD card", "type": "shell",
+      "command": "scripts/flash.sh ${input:sdDevice}", "problemMatcher": [] }
+  ],
+  "inputs": [
+    { "id": "boardIp", "type": "promptString", "description": "Raspberry Pi IP address", "default": "192.168.1.100" },
+    { "id": "sdDevice", "type": "promptString", "description": "SD card device (run scripts/flash.sh with no argument to list them)", "default": "" }
+  ]
+}

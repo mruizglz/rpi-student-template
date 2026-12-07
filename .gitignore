@@ -25,3 +25,7 @@ latex/*.snm
 latex/*.vrb
 latex/*.pdf
 overleaf-upload.zip
+
+# Programs built on the PC
+src/*/*.o
+src/accel-mpu/accel-mpu

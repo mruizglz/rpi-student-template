@@ -1,0 +1,22 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug accel-mpu on the Raspberry Pi",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/accel-mpu/accel-mpu",
+      "cwd": "${workspaceFolder}",
+      "MIMode": "gdb",
+      "miDebuggerPath": "${workspaceFolder}/output/host/bin/aarch64-linux-gdb",
+      "miDebuggerServerAddress": "${input:boardIp}:2345",
+      "preLaunchTask": "accel-mpu: copy to board and start gdbserver",
+      "setupCommands": [
+        { "text": "set sysroot ${workspaceFolder}/output/staging" }
+      ]
+    }
+  ],
+  "inputs": [
+    { "id": "boardIp", "type": "promptString", "description": "Raspberry Pi IP address", "default": "192.168.1.100" }
+  ]
+}

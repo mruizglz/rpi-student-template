@@ -1,0 +1,3 @@
+# Course packages. They appear in "make menuconfig" under
+# External options -> UPM Embedded Systems Design with Raspberry Pi 4
+source "$BR2_EXTERNAL_UPM_RPI_PATH/package/accel-mpu/Config.in"

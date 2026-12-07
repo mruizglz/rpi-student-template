@@ -1,0 +1,8 @@
+config BR2_PACKAGE_ACCEL_MPU
+	bool "accel-mpu"
+	help
+	  Reads the 3-axis acceleration of an MPU-6000/6050 sensor over
+	  I2C and prints it every 3 seconds (course Lab 1 program).
+
+	  The source is in src/accel-mpu/ of this repository.
+	  You enable this package in Lab 5.

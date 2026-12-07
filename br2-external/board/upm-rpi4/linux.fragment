@@ -1,0 +1,6 @@
+# Kernel configuration changes for this course (Lab 6).
+# One CONFIG_ option per line; Buildroot applies them on top of bcm2711_defconfig.
+# Save changes made with "make linux-menuconfig" here, never in output/.
+#
+# Example:
+# CONFIG_I2C_CHARDEV=y

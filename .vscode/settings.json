@@ -1,0 +1,8 @@
+{
+  "files.exclude": { "dl": true },
+  "files.watcherExclude": { "**/output/**": true, "**/dl/**": true, "**/buildroot/**": true },
+  "search.exclude": { "output": true, "dl": true, "buildroot": true },
+  "C_Cpp.default.compilerPath": "${workspaceFolder}/output/host/bin/aarch64-linux-gcc",
+  "C_Cpp.default.cStandard": "gnu11",
+  "files.associations": { "*_defconfig": "properties", "*.fragment": "properties", "*.mk": "makefile" }
+}
