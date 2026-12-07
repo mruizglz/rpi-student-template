@@ -1,103 +1,103 @@
-\section{Desarrollo por laboratorios}\label{sec:labs}
+\section{Work done in each lab}\label{sec:labs}
 
-\begin{instrucciones}
-Una subsección por laboratorio, siempre con la misma estructura:
+\begin{instructions}
+One subsection per lab, always with the same structure:
 \begin{enumerate}
-  \item \textbf{Objetivo}: una o dos frases.
-  \item \textbf{Qué he hecho}: los pasos importantes, no todos. Incluye las órdenes
-        clave en un bloque \texttt{lstlisting} y explica por qué, no solo qué.
-  \item \textbf{Evidencia}: una captura o fotografía (en \fichero{figures/own/}) o
-        la salida de una orden que demuestre que funciona.
-  \item \textbf{Trazabilidad}: la línea \texttt{\textbackslash infotag\{labN\}} escribe sola el
-        commit y la fecha del tag; no la cambies.
+  \item \textbf{Goal}: one or two sentences.
+  \item \textbf{What I did}: the important steps, not all of them. Include the key
+        commands in an \texttt{lstlisting} block and explain why, not only what.
+  \item \textbf{Evidence}: a screenshot or photo (in \filepath{figures/own/}) or
+        the output of a command that shows it works.
+  \item \textbf{Traceability}: the line \texttt{\textbackslash taginfo\{labN\}} prints
+        the commit and date of the tag by itself; do not change it.
 \end{enumerate}
-Las capturas de pantalla de texto (consola) es mejor copiarlas como texto en un
-\texttt{lstlisting}: se leen mejor y ocupan menos.
-\end{instrucciones}
+Console screenshots are better copied as text into an \texttt{lstlisting}:
+they are easier to read and take less space.
+\end{instructions}
 
 % ------------------------------------------------------------------- Lab 0
-\subsection{Lab 0: terminal y git}
+\subsection{Lab 0: shell and git}
 
-\paragraph{Objetivo.} \pendiente{objetivo del lab.}
+\paragraph{Goal.} \pending{goal of the lab.}
 
-\paragraph{Qué he hecho.} \pendiente{qué aprendiste del flujo add, commit, push.}
+\paragraph{What I did.} \pending{what you learned from the add, commit, push workflow.}
 
-\paragraph{Trazabilidad.} \infotag{lab0}.
+\paragraph{Traceability.} \taginfo{lab0}.
 
 % ------------------------------------------------------------------- Lab 1
-\subsection{Lab 1: Raspberry Pi OS y el sensor}
+\subsection{Lab 1: Raspberry Pi OS and the sensor}
 
-\paragraph{Objetivo.} \pendiente{objetivo del lab.}
+\paragraph{Goal.} \pending{goal of the lab.}
 
-\paragraph{Qué he hecho.} \pendiente{cómo habilitaste el bus I\textsuperscript{2}C y
-comprobaste el sensor.}
+\paragraph{What I did.} \pending{how you enabled the I\textsuperscript{2}C bus and
+checked the sensor.}
 
-\begin{lstlisting}[language=consola, caption={Detección del sensor en el bus 1.}, label={lst:i2cdetect}]
+\begin{lstlisting}[language=shell, caption={Detecting the sensor on bus 1.}, label={lst:i2cdetect}]
 $ i2cdetect -y 1
-# pega aquí la salida real de tu placa
+# paste here the real output from your board
 \end{lstlisting}
 
-\paragraph{Evidencia.} \pendiente{explica el \cref{lst:i2cdetect}: en qué dirección
-aparece el sensor y por qué.}
+\paragraph{Evidence.} \pending{explain \cref{lst:i2cdetect}: at which address the
+sensor appears and why.}
 
-\paragraph{Trazabilidad.} \infotag{lab1}.
+\paragraph{Traceability.} \taginfo{lab1}.
 
 % ------------------------------------------------------------------- Lab 2
-\subsection{Lab 2: primera imagen con Buildroot}
+\subsection{Lab 2: first Buildroot image}
 
-\paragraph{Objetivo.} \pendiente{objetivo del lab.}
+\paragraph{Goal.} \pending{goal of the lab.}
 
-\paragraph{Qué he hecho.} \pendiente{configuración de partida, compilación y
-grabación de la tarjeta.}
+\paragraph{What I did.} \pending{starting configuration, build and writing the
+card.}
 
-\evidencia{lab2-arranque.png}{Arranque del sistema en la consola serie.}{fig:lab2-arranque}
+\evidence{lab2-boot.png}{System boot on the serial console.}{fig:lab2-boot}
 
-\paragraph{Evidencia.} \pendiente{describe qué se ve en la \cref{fig:lab2-arranque}.}
+\paragraph{Evidence.} \pending{describe what \cref{fig:lab2-boot} shows.}
 
-\paragraph{Trazabilidad.} \infotag{lab2}.
+\paragraph{Traceability.} \taginfo{lab2}.
 
 % ------------------------------------------------------------------- Lab 3
-\subsection{Lab 3: personalización y red}
+\subsection{Lab 3: customisation and networking}
 
-\paragraph{Objetivo.} \pendiente{objetivo del lab.}
+\paragraph{Goal.} \pending{goal of the lab.}
 
-\paragraph{Qué he hecho.} \pendiente{cada cambio de configuración y su commit.
-Muestra al menos un \orden{git diff} del defconfig.}
+\paragraph{What I did.} \pending{each configuration change and its commit.
+Show at least one \shellcmd{git diff} of the defconfig.}
 
-\begin{lstlisting}[language=diff, caption={Un cambio en el defconfig visto con git diff.}]
+\begin{lstlisting}[language=diff, caption={A defconfig change seen with git diff.}]
 +BR2_TARGET_GENERIC_HOSTNAME="rpi01"
 \end{lstlisting}
 
-\paragraph{Trazabilidad.} \infotag{lab3}.
+\paragraph{Traceability.} \taginfo{lab3}.
 
 % ------------------------------------------------------------------- Lab 4
-\subsection{Lab 4: compilación cruzada y depuración}
+\subsection{Lab 4: cross-compilation and debugging}
 
-\paragraph{Objetivo.} \pendiente{objetivo del lab.}
+\paragraph{Goal.} \pending{goal of the lab.}
 
-\paragraph{Qué he hecho.} \pendiente{cómo compilaste, desplegaste y depuraste
-con gdbserver.}
+\paragraph{What I did.} \pending{how you built, deployed and debugged with
+gdbserver.}
 
-\evidencia{lab4-depuracion.png}{Sesión de depuración remota en VS Code.}{fig:lab4-depuracion}
+\evidence{lab4-debugging.png}{Remote debugging session in VS Code.}{fig:lab4-debugging}
 
-\paragraph{Trazabilidad.} \infotag{lab4}.
+\paragraph{Traceability.} \taginfo{lab4}.
 
 % ------------------------------------------------------------------- Lab 5
-\subsection{Lab 5: la aplicación como paquete de Buildroot}
+\subsection{Lab 5: the application as a Buildroot package}
 
-\paragraph{Objetivo.} \pendiente{objetivo del lab.}
+\paragraph{Goal.} \pending{goal of the lab.}
 
-\paragraph{Qué he hecho.} \pendiente{explica tu receta \fichero{accel-mpu.mk}
-línea a línea.}
+\paragraph{What I did.} \pending{explain your \filepath{accel-mpu.mk} recipe
+line by line.}
 
-\paragraph{Trazabilidad.} \infotag{lab5}.
+\paragraph{Traceability.} \taginfo{lab5}.
 
 % ------------------------------------------------------------------- Lab 6
-\subsection{Lab 6: configuración del núcleo}
+\subsection{Lab 6: kernel configuration}
 
-\paragraph{Objetivo.} \pendiente{objetivo del lab.}
+\paragraph{Goal.} \pending{goal of the lab.}
 
-\paragraph{Qué he hecho.} \pendiente{qué opción del núcleo cambiaste, por qué y
-cómo comprobaste que estaba activa.}
+\paragraph{What I did.} \pending{which kernel option you changed, why, and how
+you checked it was enabled.}
 
-\paragraph{Trazabilidad.} \infotag{lab6}.
+\paragraph{Traceability.} \taginfo{lab6}.

@@ -1,10 +1,10 @@
-# Diario de laboratorio
+# Lab log
 
-Tres líneas por laboratorio: qué hice, qué falló, cómo lo arreglé.
-Lo usarás para la sección «Problemas encontrados» de la memoria.
+Three lines per lab: what I did, what failed, how I fixed it.
+You will use it for the "Problems found" section of the report.
 
 ## Lab 0
 
-- Hecho:
-- Falló:
-- Arreglo:
+- Done:
+- Failed:
+- Fix:

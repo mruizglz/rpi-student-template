@@ -1,0 +1,28 @@
+\section{Tests and results}\label{sec:results}
+
+\begin{instructions}
+Show with data that the system works. For each test: what you did, what you
+expected and what you got. Use tables to compare and figures for data series.
+Always give the units.
+\end{instructions}
+
+\begin{table}[H]\centering
+  \caption{Summary of tests.}\label{tab:tests}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Test & Expected result & Result obtained \\
+    \midrule
+    Boot from microSD               & Login prompt on the serial console & \pending{} \\
+    Wired network / Wi-Fi           & IP address from DHCP               & \pending{} \\
+    Sensor reading at rest          & $\approx$\,\SI{1}{g} on the vertical axis & \pending{} \\
+    Application starts at boot      & Starts with no user action         & \pending{} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\pending{discuss the results in \cref{tab:tests}.}
+
+\subsection{System size}
+
+\pending{size of \filepath{rootfs.ext4} and \filepath{Image}, and boot time up
+to the prompt. Compare them with Raspberry Pi OS.}

@@ -1,95 +1,95 @@
-# Memoria y presentación (LaTeX)
+# Report and presentation (LaTeX)
 
-Esta carpeta contiene tu memoria (`report.tex`) y tu presentación (`slides.tex`).
-Es autocontenida: puedes subirla tal cual a Overleaf y compila sin nada más.
+This folder holds your report (`report.tex`) and your presentation (`slides.tex`).
+It is self-contained: you can upload it to Overleaf as it is and it builds with nothing else.
 
-| Fichero | Para qué sirve |
+| File | What it is for |
 | --- | --- |
-| `config/metadata.tex` | Tus datos: nombre, grupo, título, URL del repositorio. **Empieza por aquí.** |
-| `report.tex` | Documento principal de la memoria (no hace falta tocarlo) |
-| `report/*.tex` | Una sección de la memoria por fichero: aquí escribes |
-| `slides.tex` | La presentación, unas 10 diapositivas |
-| `figures/own/` | Tus capturas y fotos |
-| `figures/course/` | Diagramas del curso que puedes reutilizar |
-| `references.bib` | Bibliografía |
-| `config/common.tex` | Estilo común (no hace falta tocarlo) |
-| `generated/` | Lo crea un script a partir de git. **No lo edites y no lo subas a git.** |
+| `config/metadata.tex` | Your details: name, group, title, repository URL. **Start here.** |
+| `report.tex` | Main file of the report (no need to edit it) |
+| `report/*.tex` | One report section per file: this is where you write |
+| `slides.tex` | The presentation, about 10 slides |
+| `figures/own/` | Your screenshots and photos |
+| `figures/course/` | Course diagrams you can reuse |
+| `references.bib` | Bibliography |
+| `config/common.tex` | Shared style (no need to edit it) |
+| `generated/` | Created by a script from git. **Do not edit it and do not commit it.** |
 
-Mientras escribes, la plantilla muestra recuadros azules con instrucciones y
-marcas rojas **[Pendiente: …]**. Antes de entregar, pon `\instruccionesfalse`
-en `config/metadata.tex` y comprueba que no queda ningún Pendiente.
+While you write, the template shows blue instruction boxes and red
+**[To do: …]** marks. Before you submit, set `\instructionsfalse` in
+`config/metadata.tex` and check that no To do mark is left.
 
-## Git es la versión oficial
+## Git is the official version
 
-Lo que cuenta es lo que hay en tu repositorio de GitHub. Overleaf es solo un
-editor cómodo. Cada PDF lleva en el pie la versión de git de la que sale
-(por ejemplo `lab6-3-g1a2b3c4`); si pone *borrador*, no se compiló desde git.
+What counts is what is in your GitHub repository. Overleaf is only a
+convenient editor. Every PDF shows in its footer the git version it was built
+from (for example `lab6-3-g1a2b3c4`); if it says *draft*, it was not built from git.
 
-## Opción A: Overleaf gratuito (subir y bajar un zip)
+## Option A: free Overleaf account (upload and download a zip)
 
-1. Prepara el zip (desde la raíz del repositorio):
+1. Prepare the zip (from the root of the repository):
 
    ```
    scripts/overleaf-pack.sh
    ```
 
-2. En Overleaf: **New project → Upload project** y elige `overleaf-upload.zip`.
-   Ve a **Menu → Main document** y elige `report.tex` o `slides.tex`.
-3. Escribe en Overleaf.
-4. Cuando termines una sesión, descarga el código: **Menu → Download → Source**.
-5. Trae los cambios a git y haz commit:
+2. In Overleaf: **New project → Upload project** and choose `overleaf-upload.zip`.
+   Go to **Menu → Main document** and choose `report.tex` or `slides.tex`.
+3. Write in Overleaf.
+4. When you finish a session, download the source: **Menu → Download → Source**.
+5. Bring the changes into git and commit:
 
    ```
-   scripts/overleaf-unpack.sh ~/Downloads/<proyecto>.zip
+   scripts/overleaf-unpack.sh ~/Downloads/<project>.zip
    git diff latex
    git add latex
-   git commit -m "memoria: sección de pruebas"
+   git commit -m "report: tests section"
    git push
    ```
 
-El script te protege de dos errores:
+The script protects you from two mistakes:
 
-- Si tienes cambios sin commit en `latex/`, se para antes de tocar nada.
-- Si cambiaste un fichero en git después de crear el proyecto de Overleaf y
-  Overleaf todavía tiene la versión antigua, te dice qué ficheros son y se para,
-  para no deshacer tu cambio. Copia ese cambio a Overleaf o empieza un proyecto
-  nuevo con `scripts/overleaf-pack.sh`.
+- If you have uncommitted changes in `latex/`, it stops before touching anything.
+- If you changed a file in git after creating the Overleaf project and Overleaf
+  still has the old version, it tells you which files and stops, so your change
+  is not undone. Copy that change into Overleaf, or start a new project with
+  `scripts/overleaf-pack.sh`.
 
-Lo más sencillo: escribe la memoria solo en Overleaf y sincroniza al final de
-cada sesión.
+The simplest approach: write the report only in Overleaf and sync at the end
+of each session.
 
-## Opción B: Overleaf con integración git (cuenta premium)
+## Option B: Overleaf with git integration (premium account)
 
-Si tu cuenta de Overleaf tiene integración git, en las opciones de integración del proyecto (Git)
-obtienes una URL de clonado. Úsala para traer los cambios en lugar del zip:
+If your Overleaf account has git integration, the project's integration
+options (Git) give you a clone URL. Use it to bring changes back instead of the zip:
 
 ```
-git clone <url-de-overleaf> /tmp/overleaf
+git clone <overleaf-url> /tmp/overleaf
 scripts/overleaf-unpack.sh /tmp/overleaf
 ```
 
-No uses la sincronización con GitHub de Overleaf sobre este repositorio:
-Overleaf no admite submódulos (el repositorio tiene `buildroot/` como submódulo)
-y vincularía todo el repositorio, no solo esta carpeta.
+Do not use Overleaf's GitHub synchronisation on this repository: Overleaf does
+not support submodules (the repository has `buildroot/` as a submodule) and it
+would link the whole repository, not only this folder.
 
-## Opción C: en tu PC
+## Option C: on your PC
 
-Con TeX Live instalado (`latexmk` y `biber`):
+With TeX Live installed (`latexmk` and `biber`):
 
 ```
-scripts/latex-build.sh        # deja report.pdf y slides.pdf en latex/build/
+scripts/latex-build.sh        # leaves report.pdf and slides.pdf in latex/build/
 ```
 
-## Entrega
+## Submission
 
-1. Comprueba que todo está en git: `git status` sin cambios.
-2. Crea y sube el tag de entrega:
+1. Check that everything is in git: `git status` shows no changes.
+2. Create and push the submission tag:
 
    ```
-   git tag entrega
-   git push origin entrega
+   git tag submission
+   git push origin submission
    ```
 
-3. GitHub Actions compila los dos PDF y los publica en la *Release* `entrega`
-   de tu repositorio, con la versión en el nombre del fichero. Esos son los PDF
-   que se evalúan.
+3. GitHub Actions builds both PDFs and publishes them in the `submission`
+   *Release* of your repository, with the version in the file name. Those are
+   the PDFs that are assessed.

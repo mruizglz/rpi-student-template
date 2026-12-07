@@ -1,0 +1,35 @@
+\section{Traceability}\label{sec:traceability}
+
+This appendix is filled in automatically from the repository: do not edit it.
+
+\subsection{Version of this report}
+
+\begin{tabular}{@{}ll@{}}
+  Repository & \url{\repository} \\
+  Version (\texttt{git describe}) & \texttt{\gitversion} \\
+  Commit date & \gitdate \\
+\end{tabular}
+
+\medskip
+If the version ends in \texttt{-dirty}, the PDF was built with uncommitted
+changes and does not match any commit.
+
+\subsection{Lab tags}
+
+\IfFileExists{generated/tags-table.tex}{%
+  \begin{table}[H]\centering
+    \caption{Repository tags at build time.}
+    \input{generated/tags-table.tex}
+  \end{table}}{%
+  \pending{build with \filepath{scripts/latex-build-info.sh} or from GitHub
+  Actions to get the tag table.}}
+
+\subsection{Buildroot configuration}
+
+\IfFileExists{generated/upm_rpi4_defconfig}{%
+  \lstinputlisting[caption={\filepath{br2-external/configs/upm\_rpi4\_defconfig} in this version.}]{generated/upm_rpi4_defconfig}}{%
+  \pending{the defconfig is included when you build with
+  \filepath{scripts/latex-build-info.sh}.}}
+
+\IfFileExists{generated/linux.fragment}{%
+  \lstinputlisting[caption={Kernel configuration fragment.}]{generated/linux.fragment}}{}

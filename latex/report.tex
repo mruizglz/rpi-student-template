@@ -1,7 +1,7 @@
 % =====================================================================
-%  MEMORIA DEL TRABAJO
-%  Compila con pdfLaTeX + Biber (Overleaf lo hace solo).
-%  Tus datos van en config/metadata.tex; el texto, en report/*.tex
+%  PROJECT REPORT
+%  Build with pdfLaTeX + Biber (Overleaf does it for you).
+%  Your details go in config/metadata.tex; the text, in report/*.tex
 % =====================================================================
 \documentclass[11pt,a4paper]{article}
 
@@ -14,44 +14,44 @@
 \usepackage{environ}
 \usepackage{float}
 \usepackage{hyperref}
-\usepackage[spanish,nameinlink]{cleveref}
-\hypersetup{colorlinks=true, linkcolor=upmazul, urlcolor=upmazul, citecolor=upmverde,
-  pdftitle={\titulotrabajo}, pdfauthor={\autor}}
+\usepackage[nameinlink]{cleveref}
+\hypersetup{colorlinks=true, linkcolor=upmblue, urlcolor=upmblue, citecolor=upmgreen,
+  pdftitle={\worktitle}, pdfauthor={\authorname}}
 
-% --- Pie de página: cada página dice de qué commit sale -------------------
+% --- Footer: every page says which commit it was built from --------------
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
-\fancyfoot[L]{\footnotesize\color{gris}\autor}
-\fancyfoot[C]{\footnotesize\color{gris}\thepage}
-\fancyfoot[R]{\footnotesize\color{gris}Versión: \texttt{\versiongit}}
+\fancyfoot[L]{\footnotesize\color{muted}\authorname}
+\fancyfoot[C]{\footnotesize\color{muted}\thepage}
+\fancyfoot[R]{\footnotesize\color{muted}Version: \texttt{\gitversion}}
 
-% --- Recuadros de instrucciones (se ocultan con \instruccionesfalse) ------
-\NewEnviron{instrucciones}{%
-  \ifinstrucciones
-    \begin{tcolorbox}[colback=upmazul!6, colframe=upmazul, boxrule=0.6pt, arc=2mm,
-      fonttitle=\bfseries\small, title=Instrucciones (bórralas o ponlas a false en metadata.tex),
+% --- Instruction boxes (hidden with \instructionsfalse) -------------------
+\NewEnviron{instructions}{%
+  \ifinstructions
+    \begin{tcolorbox}[colback=upmblue!6, colframe=upmblue, boxrule=0.6pt, arc=2mm,
+      fonttitle=\bfseries\small, title=Instructions (delete them or set them to false in metadata.tex),
       fontupper=\small]
       \BODY
     \end{tcolorbox}
   \fi}
 
-% \pendiente{...}: texto que todavía tienes que escribir (sale en rojo)
-\newcommand{\pendiente}[1]{\textcolor{red!70!black}{\textbf{[Pendiente:} #1\textbf{]}}}
+% \pending{...}: text you still have to write (shown in red)
+\newcommand{\pending}[1]{\textcolor{red!70!black}{\textbf{[To do:} #1\textbf{]}}}
 
-% \evidencia{fichero}{pie}{etiqueta}: figura tuya de figures/own/.
-% Si el fichero aún no existe, pone una imagen de ejemplo y lo avisa.
-\newcommand{\evidencia}[3]{%
+% \evidence{file}{caption}{label}: one of your figures from figures/own/.
+% If the file does not exist yet, it shows a placeholder image and says so.
+\newcommand{\evidence}[3]{%
   \begin{figure}[H]\centering
     \IfFileExists{figures/own/#1}
       {\includegraphics[width=0.85\linewidth,height=0.4\textheight,keepaspectratio]{figures/own/#1}}
       {\includegraphics[width=0.5\linewidth]{example-image}\\[2pt]
-       \pendiente{añade \fichero{figures/own/#1}}}
+       \pending{add \filepath{figures/own/#1}}}
     \caption{#2}\label{#3}
   \end{figure}}
 
-% \diagrama{nombre}{pie}{etiqueta}: un diagrama del curso (figures/course/)
-\newcommand{\diagrama}[3]{%
+% \coursediagram{name}{caption}{label}: a course diagram (figures/course/)
+\newcommand{\coursediagram}[3]{%
   \begin{figure}[H]\centering
     \includegraphics[width=\linewidth]{figures/course/#1}
     \caption{#2}\label{#3}
@@ -59,42 +59,42 @@
 
 \begin{document}
 
-% --------------------------------------------------------------- Portada
+% ------------------------------------------------------------- Title page
 \begin{titlepage}
   \centering
-  {\large\color{gris}\asignatura\par}
-  {\small\color{gris}\centro\par}
+  {\large\color{muted}\coursename\par}
+  {\small\color{muted}\institution\par}
   \vspace{35mm}
-  {\Huge\bfseries\color{tinta}\titulotrabajo\par}
+  {\Huge\bfseries\color{ink}\worktitle\par}
   \vspace{6mm}
-  {\Large\color{gris}\subtitulotrabajo\par}
+  {\Large\color{muted}\worksubtitle\par}
   \vspace{30mm}
-  {\Large \autor\par}
-  {\normalsize \texttt{\correo}\par}
-  {\normalsize \grupo\ \textbullet\ \curso\par}
+  {\Large \authorname\par}
+  {\normalsize \texttt{\authoremail}\par}
+  {\normalsize \studentgroup\ \textbullet\ \academicyear\par}
   \vfill
   \begin{tabular}{@{}ll@{}}
-    Repositorio: & \url{\repositorio} \\
-    Versión:     & \texttt{\versiongit} \\
-    Fecha:       & \fechagit \\
+    Repository: & \url{\repository} \\
+    Version:    & \texttt{\gitversion} \\
+    Date:       & \gitdate \\
   \end{tabular}
 \end{titlepage}
 
-\input{report/00-resumen}
+\input{report/00-abstract}
 \tableofcontents
 \newpage
 
-\input{report/01-introduccion}
-\input{report/02-sistema}
+\input{report/01-introduction}
+\input{report/02-system}
 \input{report/03-labs}
-\input{report/04-aplicacion}
-\input{report/05-validacion}
-\input{report/06-problemas}
-\input{report/07-conclusiones}
+\input{report/04-application}
+\input{report/05-results}
+\input{report/06-problems}
+\input{report/07-conclusions}
 
-\printbibliography[heading=bibintoc, title={Referencias}]
+\printbibliography[heading=bibintoc, title={References}]
 
 \appendix
-\input{report/A-trazabilidad}
+\input{report/A-traceability}
 
 \end{document}

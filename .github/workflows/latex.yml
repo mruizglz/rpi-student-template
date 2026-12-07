@@ -1,13 +1,13 @@
-name: Memoria y presentación
+name: Report and slides
 
 # Compiles latex/report.tex and latex/slides.tex on every change.
-# On a lab* or entrega* tag it also publishes both PDFs in a GitHub Release,
+# On a lab* or submission* tag it also publishes both PDFs in a GitHub Release,
 # named after the tag, so each submitted PDF matches exactly one commit.
 on:
   push:
     branches: [main]
     paths: ['latex/**', 'scripts/latex-*.sh', '.github/workflows/latex.yml']
-    tags: ['lab*', 'entrega*']
+    tags: ['lab*', 'submission*']
   pull_request:
     paths: ['latex/**']
   workflow_dispatch:
@@ -40,8 +40,8 @@ jobs:
         run: |
           v="$(git describe --tags --always --dirty)"
           mkdir -p out
-          cp latex/report.pdf "out/memoria-$v.pdf"
-          cp latex/slides.pdf "out/presentacion-$v.pdf"
+          cp latex/report.pdf "out/report-$v.pdf"
+          cp latex/slides.pdf "out/slides-$v.pdf"
           echo "version=$v" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v4

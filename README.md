@@ -1,21 +1,21 @@
-# Repositorio del alumno · Diseño de Sistemas Embebidos con Raspberry Pi
+# Student repository · Embedded Systems Design with Raspberry Pi
 
-Este repositorio es tu espacio de trabajo durante todo el curso. Todo lo que
-entregas sale de aquí, y cada entrega corresponde a un tag de git.
+This repository is your workspace for the whole course. Everything you submit
+comes from here, and each submission matches a git tag.
 
-| Carpeta / fichero | Contenido |
+| Folder / file | Contents |
 | --- | --- |
-| `latex/` | Memoria y presentación en LaTeX (ver `latex/README.md`) |
-| `scripts/` | Utilidades: compilar los PDF, subir y bajar de Overleaf |
-| `LABLOG.md` | Tu diario: tres líneas por laboratorio |
-| `.github/workflows/` | Compilación automática de los PDF |
+| `latex/` | Report and presentation in LaTeX (see `latex/README.md`) |
+| `scripts/` | Tools: build the PDFs, upload to and download from Overleaf |
+| `LABLOG.md` | Your lab log: three lines per lab |
+| `.github/workflows/` | Automatic build of the PDFs |
 
-Las carpetas de Buildroot (`buildroot/`, `br2-external/`, `src/`) se añaden en
-la plantilla completa del curso.
+The Buildroot folders (`buildroot/`, `br2-external/`, `src/`) are added in the
+full course template.
 
 ## Tags
 
-| Tag | Cuándo |
+| Tag | When |
 | --- | --- |
-| `lab0` … `lab6` | Al terminar cada laboratorio |
-| `entrega` | Entrega final: memoria y presentación |
+| `lab0` … `lab6` | At the end of each lab |
+| `submission` | Final submission: report and presentation |
