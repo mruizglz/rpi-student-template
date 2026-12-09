@@ -1,0 +1,8 @@
+/* Text still to be written: :todo:`...` */
+.todo { color: #a11d1d; font-weight: bold; }
+.todo::before { content: "[To do: "; }
+.todo::after  { content: "]"; }
+
+/* Instruction boxes of the template */
+.admonition.instructions { border-left: 4px solid #2F6DB5; background: #EEF3FA; }
+.admonition.instructions .admonition-title { background: #2F6DB5; color: #fff; }

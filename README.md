@@ -27,9 +27,12 @@ If you cloned without `--recurse-submodules`, `scripts/build.sh` fetches Buildro
 | `scripts/build.sh` | Runs Buildroot with the right options and saves the configuration |
 | `scripts/flash.sh` | Writes the image to a micro-SD card with safety checks |
 | `.vscode/` | Tasks (build, cross-compile, flash) and remote debugging with gdbserver |
-| `latex/` | Report and presentation in LaTeX (see `latex/README.md`) |
-| `LABLOG.md` | Your lab log: three lines per lab |
-| `.github/workflows/` | Automatic build of the PDFs |
+| `docs/` | **Your lab log and your report**, written with Sphinx (reStructuredText); builds a PDF |
+| `docs/lablog.rst` | Your lab log: write in it at the end of **every** session |
+| `docs/report/` | The chapters of the report |
+| `docs/conf.py` | Your details (name, group, title, repository) |
+| `latex/` | Your presentation in LaTeX (see `latex/README.md`) |
+| `.github/workflows/` | Automatic build of the PDFs (report and slides) |
 
 `output/` (build results) and `dl/` (downloads) are created by the build and are
 never committed: everything in them can be rebuilt from what is in git.
@@ -53,6 +56,38 @@ Every image records which commit it was built from. On the board:
 cat /etc/upm-build-info
 ```
 
+## Lab log and report (Sphinx)
+
+The lab log and the report are one Sphinx project in `docs/`, written in
+reStructuredText (`.rst`). It builds an HTML version, to read while you write, and
+the PDF that you submit.
+
+Install the tools once (in a Python virtual environment):
+
+```
+sudo apt install python3-venv
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r docs/requirements.txt
+```
+
+Build (run `source .venv/bin/activate` first in every new terminal):
+
+```
+sphinx-build -b html docs docs/_build/html      # open docs/_build/html/index.html
+sphinx-build -M simplepdf docs docs/_build      # PDF in docs/_build/simplepdf/report.pdf
+```
+
+- Put your details in `docs/conf.py` (section *YOUR DETAILS*).
+- Write in `docs/lablog.rst` at the end of every session, and commit it with your code.
+- The blue *Instructions* boxes explain what to write; text in red, written as
+  `` :todo:`...` ``, is still to be written. Before you submit, set
+  `show_instructions = False` in `docs/conf.py`.
+- Your screenshots go in `docs/figures/own/`; the course diagrams are in
+  `docs/figures/course/`.
+- The PDF shows the git version it was built from. The traceability appendix
+  lists your lab tags and includes your Buildroot configuration automatically.
+
 ## Wi-Fi password
 
 Copy `br2-external/board/upm-rpi4/rootfs-overlay/etc/wpa_supplicant.conf.example`
@@ -64,7 +99,7 @@ to `wpa_supplicant.conf` in the same folder and fill it in. That file is in
 | Tag | When |
 | --- | --- |
 | `lab0` … `lab6` | At the end of each lab |
-| `submission` | Final submission: report and presentation |
+| `submission` | Final submission: report (`docs/`) and presentation (`latex/`) |
 
 ```
 git tag lab2

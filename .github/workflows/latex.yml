@@ -1,15 +1,16 @@
 name: Report and slides
 
-# Compiles latex/report.tex and latex/slides.tex on every change.
-# On a lab* or submission* tag it also publishes both PDFs in a GitHub Release,
-# named after the tag, so each submitted PDF matches exactly one commit.
+# Builds the report and lab log (docs/, Sphinx) and the slides (latex/slides.tex)
+# on every change. On a lab* or submission* tag it also publishes both PDFs in a
+# GitHub Release, named after the tag, so each submitted PDF matches exactly one
+# commit.
 on:
   push:
     branches: [main]
-    paths: ['latex/**', 'scripts/latex-*.sh', '.github/workflows/latex.yml']
+    paths: ['docs/**', 'latex/**', 'br2-external/**', 'scripts/latex-*.sh', '.github/workflows/latex.yml']
     tags: ['lab*', 'submission*']
   pull_request:
-    paths: ['latex/**']
+    paths: ['docs/**', 'latex/**']
   workflow_dispatch:
 
 permissions:
@@ -17,30 +18,47 @@ permissions:
 
 jobs:
   pdf:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0        # full history and tags, needed by git describe
           submodules: false     # Buildroot is not needed to build the PDFs
 
+      # ---------------------------------------------------- report (Sphinx)
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: docs/requirements.txt
+
+      - name: Install Sphinx
+        run: pip install -r docs/requirements.txt
+
+      - name: Build the report (HTML check and PDF)
+        run: |
+          sphinx-build -W --keep-going -n -b html docs docs/_build/html
+          sphinx-build -M simplepdf docs docs/_build
+          # sphinx-simplepdf only warns when WeasyPrint fails: check the PDF exists
+          test -f docs/_build/simplepdf/report.pdf || { echo "::error::No report PDF was produced"; exit 1; }
+
+      # ---------------------------------------------------- slides (LaTeX)
       - name: Write git version into latex/generated/
         run: scripts/latex-build-info.sh
 
-      - name: Compile with latexmk (pdfLaTeX + Biber)
+      - name: Compile the slides with latexmk
         uses: xu-cheng/latex-action@v3
         with:
           working_directory: latex
-          root_file: |
-            report.tex
-            slides.tex
+          root_file: slides.tex
 
+      # ---------------------------------------------------- publish
       - name: Name the PDFs after the version
         id: names
         run: |
           v="$(git describe --tags --always --dirty)"
           mkdir -p out
-          cp latex/report.pdf "out/report-$v.pdf"
+          cp docs/_build/simplepdf/report.pdf "out/report-$v.pdf"
           cp latex/slides.pdf "out/slides-$v.pdf"
           echo "version=$v" >> "$GITHUB_OUTPUT"
 

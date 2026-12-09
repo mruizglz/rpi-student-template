@@ -1,10 +1,8 @@
 #!/usr/bin/env bash
-# Writes latex/generated/ with information taken from git, so the PDFs say
-# exactly which commit they were built from:
-#   build-info.tex    \gitversion (git describe) and \gitdate
-#   tags.tex          \settag{labN}{commit}{date} for every lab tag
-#   tags-table.tex    the same tags as rows of a table
-#   upm_rpi4_defconfig, linux.fragment   copies for the appendix
+# Writes latex/generated/ with information taken from git, so
+# the slides say exactly which commit they were built from:
+#   build-info.tex   \gitversion (git describe) and \gitdate
+#   tags.tex         \settag{labN}{commit}{date} for every lab tag (\taginfo)
 #
 # latex/generated/ is not committed (.gitignore): run this script before
 # compiling locally, or let GitHub Actions / overleaf-pack.sh run it.
@@ -27,30 +25,12 @@ DATE="$(git -C "$REPO" log -1 --format=%cs 2>/dev/null || date +%F)"
 } > "$OUT/build-info.tex"
 
 : > "$OUT/tags.tex"
-: > "$OUT/tags-table.tex"
 git -C "$REPO" for-each-ref --sort=creatordate \
-    --format='%(refname:short) %(objectname:short) %(creatordate:short)' 'refs/tags/lab*' |
-while read -r tag commit date; do
+    --format='%(refname:short) %(creatordate:short)' 'refs/tags/lab*' |
+while read -r tag date; do
   # an annotated tag points to a tag object; report the commit instead
   commit="$(git -C "$REPO" rev-list -n 1 --abbrev-commit "$tag")"
-  t="$(printf '%s' "$tag" | tex)"
-  echo "\\settag{$t}{$commit}{$date}" >> "$OUT/tags.tex"
-  echo "\\texttt{$t} & \\texttt{$commit} & $date \\\\" >> "$OUT/tags-table.tex"
-done
-[ -s "$OUT/tags-table.tex" ] || echo "\\multicolumn{3}{l}{No lab tags yet.} \\\\" > "$OUT/tags-table.tex"
-# wrap the rows in a complete tabular (an \input inside a tabular breaks booktabs)
-{
-  echo "\\begin{tabular}{@{}lll@{}}"
-  echo "\\toprule"
-  echo "Tag & Commit & Date \\\\"
-  echo "\\midrule"
-  cat "$OUT/tags-table.tex"
-  echo "\\bottomrule"
-  echo "\\end{tabular}"
-} > "$OUT/tags-table.tmp" && mv "$OUT/tags-table.tmp" "$OUT/tags-table.tex"
-
-for f in br2-external/configs/upm_rpi4_defconfig br2-external/board/upm-rpi4/linux.fragment; do
-  if [ -f "$REPO/$f" ]; then cp "$REPO/$f" "$OUT/"; else rm -f "$OUT/$(basename "$f")"; fi
+  echo "\\settag{$(printf '%s' "$tag" | tex)}{$commit}{$date}" >> "$OUT/tags.tex"
 done
 
 echo "latex/generated/ updated: version $VERSION"

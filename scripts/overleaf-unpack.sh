@@ -34,10 +34,10 @@ fi
 
 # Overleaf zips have the files at the top level; accept one wrapping folder too
 SRC="$TMP"
-if [ ! -f "$SRC/report.tex" ] && [ "$(find "$SRC" -mindepth 1 -maxdepth 1 | wc -l)" -eq 1 ]; then
+if [ ! -f "$SRC/slides.tex" ] && [ "$(find "$SRC" -mindepth 1 -maxdepth 1 | wc -l)" -eq 1 ]; then
   SRC="$(find "$SRC" -mindepth 1 -maxdepth 1 -type d)"
 fi
-[ -f "$SRC/report.tex" ] || { echo "The zip does not contain report.tex: is it the right project?" >&2; exit 1; }
+[ -f "$SRC/slides.tex" ] || { echo "The zip does not contain slides.tex: is it the right project?" >&2; exit 1; }
 
 # Three-way check, file by file:
 #   BASE = what Overleaf had at the last sync (or when the project was packed)
@@ -91,4 +91,4 @@ echo "Changes brought from Overleaf:"
 git status --short -- latex
 echo
 echo "Review them with 'git diff latex', then commit, for example:"
-echo "  git add latex && git commit -m \"report: <what you wrote>\""
+echo "  git add latex && git commit -m \"slides: <what you changed>\""

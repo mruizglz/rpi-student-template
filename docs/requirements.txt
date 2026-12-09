@@ -1,0 +1,5 @@
+# Python packages to build the report:  pip install -r docs/requirements.txt
+sphinx==8.2.3
+sphinx-simplepdf==1.7.0
+weasyprint==70.0
+sphinxcontrib-bibtex==2.7.0

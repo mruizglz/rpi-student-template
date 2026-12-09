@@ -1,17 +1,17 @@
-# Report and presentation (LaTeX)
+# Presentation (LaTeX)
 
-This folder holds your report (`report.tex`) and your presentation (`slides.tex`).
-It is self-contained: you can upload it to Overleaf as it is and it builds with nothing else.
+This folder holds your presentation (`slides.tex`). It is self-contained: you can
+upload it to Overleaf as it is and it builds with nothing else.
+
+The report and the lab log are not here: they are written with Sphinx in
+[`docs/`](../docs) (see the main README).
 
 | File | What it is for |
 | --- | --- |
 | `config/metadata.tex` | Your details: name, group, title, repository URL. **Start here.** |
-| `report.tex` | Main file of the report (no need to edit it) |
-| `report/*.tex` | One report section per file: this is where you write |
-| `slides.tex` | The presentation, about 10 slides |
+| `slides.tex` | The presentation, about 10 slides: this is where you write |
 | `figures/own/` | Your screenshots and photos |
 | `figures/course/` | Course diagrams you can reuse |
-| `references.bib` | Bibliography |
 | `config/common.tex` | Shared style (no need to edit it) |
 | `generated/` | Created by a script from git. **Do not edit it and do not commit it.** |
 
@@ -34,7 +34,7 @@ from (for example `lab6-3-g1a2b3c4`); if it says *draft*, it was not built from 
    ```
 
 2. In Overleaf: **New project → Upload project** and choose `overleaf-upload.zip`.
-   Go to **Menu → Main document** and choose `report.tex` or `slides.tex`.
+   Go to **Menu → Main document** and choose `slides.tex`.
 3. Write in Overleaf.
 4. When you finish a session, download the source: **Menu → Download → Source**.
 5. Bring the changes into git and commit:
@@ -43,7 +43,7 @@ from (for example `lab6-3-g1a2b3c4`); if it says *draft*, it was not built from 
    scripts/overleaf-unpack.sh ~/Downloads/<project>.zip
    git diff latex
    git add latex
-   git commit -m "report: tests section"
+   git commit -m "slides: results slide"
    git push
    ```
 
@@ -55,7 +55,7 @@ The script protects you from two mistakes:
   is not undone. Copy that change into Overleaf, or start a new project with
   `scripts/overleaf-pack.sh`.
 
-The simplest approach: write the report only in Overleaf and sync at the end
+The simplest approach: write the slides only in Overleaf and sync at the end
 of each session.
 
 ## Option B: Overleaf with git integration (premium account)
@@ -74,10 +74,10 @@ would link the whole repository, not only this folder.
 
 ## Option C: on your PC
 
-With TeX Live installed (`latexmk` and `biber`):
+With TeX Live installed (`latexmk`):
 
 ```
-scripts/latex-build.sh        # leaves report.pdf and slides.pdf in latex/build/
+scripts/latex-build.sh        # leaves slides.pdf in latex/build/
 ```
 
 ## Submission
@@ -90,6 +90,6 @@ scripts/latex-build.sh        # leaves report.pdf and slides.pdf in latex/build/
    git push origin submission
    ```
 
-3. GitHub Actions builds both PDFs and publishes them in the `submission`
-   *Release* of your repository, with the version in the file name. Those are
-   the PDFs that are assessed.
+3. GitHub Actions builds the slides and the report (`docs/`) and publishes both
+   PDFs in the `submission` *Release* of your repository, with the version in
+   the file name. Those are the PDFs that are assessed.
