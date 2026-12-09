@@ -1,8 +1,7 @@
-Embedded Linux System with Buildroot for the Raspberry Pi 4
-===========================================================
+|work-title|
+============
 
-.. Change the title above so that it is the same as work_title in conf.py.
-   Your name, group and repository are set in conf.py too.
+.. The title, your name, group and repository are set in docs/project.py.
 
 .. only:: instructions
 
@@ -15,10 +14,10 @@ Embedded Linux System with Buildroot for the Raspberry Pi 4
         of the course;
       * the **lab log**, that you write **in every session**, from the first day.
 
-      Your details go in ``docs/conf.py`` (section *YOUR DETAILS*); the text goes
+      Your details go in ``docs/project.py`` (section *YOUR DETAILS*); the text goes
       in the ``.rst`` files of ``docs/``. Text in red, such as :todo:`this`, is
       still to be written. Before you submit, set ``show_instructions = False``
-      in ``docs/conf.py``: the instruction boxes disappear.
+      in ``docs/project.py``: the instruction boxes disappear.
 
 | **Author:** |author|
 | **Repository:** |repository|

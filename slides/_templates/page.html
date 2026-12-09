@@ -1,0 +1,8 @@
+{%- extends "!page.html" %}
+{# Adds a footer with your name and the git version to every slide #}
+{%- block content %}
+{{ super() }}
+<div class="slide-footer">
+  <span>{{ slide_footer_left }}</span><span>{{ slide_footer_right }}</span>
+</div>
+{%- endblock %}

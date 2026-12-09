@@ -1,0 +1,7 @@
+# Python packages to build the report (docs/) and the slides (slides/):
+#   pip install -r requirements.txt
+sphinx==8.2.3
+sphinx-simplepdf==1.7.0
+weasyprint==70.0
+sphinxcontrib-bibtex==2.7.0
+sphinx-revealjs==3.2.1

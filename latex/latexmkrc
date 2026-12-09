@@ -1,2 +1,0 @@
-# latexmk configuration (Overleaf reads this file too)
-$pdf_mode = 1;        # pdfLaTeX

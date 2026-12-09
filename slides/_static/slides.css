@@ -1,0 +1,48 @@
+/* Course colours: blue #2F6DB5, green #2E7D4F, orange #C26A12, ink #1F2937 */
+.reveal { color: #1F2937; font-size: 30px; }
+.reveal h1, .reveal h2, .reveal h3 { color: #1F2937; text-transform: none; font-weight: 700; }
+.reveal h2 { font-size: 1.5em; text-align: left; border-bottom: 3px solid #2F6DB5;
+             padding-bottom: 0.15em; margin-bottom: 0.6em; }
+.reveal .slides section { text-align: left; }
+.reveal ul, .reveal ol { display: block; margin-left: 1em; }
+.reveal a { color: #2F6DB5; }
+.reveal img { max-height: 440px; border: 0; box-shadow: none; }
+.reveal pre { width: 100%; font-size: 0.6em; box-shadow: none; }
+.reveal code { color: #2F6DB5; }
+.reveal pre code { color: #1F2937; background: #F4F4F5; border: 1px solid #E5E7EB;
+                   padding: 0.6em 0.8em; max-height: 420px; }
+
+/* Code colours (light theme for the highlight plugin) */
+.reveal .hljs-keyword, .reveal .hljs-type, .reveal .hljs-built_in { color: #2F6DB5; font-weight: bold; }
+.reveal .hljs-string, .reveal .hljs-number, .reveal .hljs-literal { color: #2E7D4F; }
+.reveal .hljs-comment { color: #6B7280; font-style: italic; }
+.reveal .hljs-meta, .reveal .hljs-title { color: #C26A12; }
+
+/* Title slide */
+.reveal .title-slide { margin-top: 1.5em; }
+.reveal .title-slide strong { font-size: 1.3em; }
+.reveal .title-slide .author { font-weight: bold; margin-top: 1em; }
+.reveal .title-slide .subtitle { color: #6B7280; font-size: 1.1em; }
+.reveal .title-slide .small, .reveal .small { font-size: 0.6em; color: #6B7280; }
+
+/* Two columns: .. container:: columns  >  .. container:: column */
+.reveal .columns { display: flex; gap: 1.5em; align-items: flex-start; }
+.reveal .column { flex: 1; }
+
+/* Text still to be written: :todo:`...` */
+.reveal .todo { color: #a11d1d; font-weight: bold; }
+.reveal .todo::before { content: "[To do: "; }
+.reveal .todo::after  { content: "]"; }
+
+/* Instruction boxes of the template (hidden with show_instructions = False) */
+.reveal .admonition { border-left: 6px solid #2F6DB5; background: #EEF3FA;
+                      padding: 0.3em 0.8em; margin: 0.4em 0 0.6em; }
+.reveal .admonition .admonition-title { font-weight: bold; margin: 0; }
+.reveal .admonition.instructions { border-color: #C26A12; background: #FBF2E8;
+                                   font-size: 0.55em; }
+.reveal .admonition.instructions .admonition-title { color: #C26A12; }
+
+/* Footer of every slide */
+.slide-footer { position: fixed; bottom: 12px; left: 24px; right: 140px; z-index: 30;
+                display: flex; justify-content: space-between;
+                font: 14px sans-serif; color: #6B7280; }

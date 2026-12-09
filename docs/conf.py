@@ -3,70 +3,17 @@
 #   HTML: sphinx-build -b html docs docs/_build/html
 #   PDF:  sphinx-build -M simplepdf docs docs/_build
 #
-# Only the section "YOUR DETAILS" needs to be edited.
+# You do not need to edit this file: your details are in docs/project.py.
 
-import datetime
 import pathlib
-import subprocess
+import sys
 
-# =====================================================================
-#  YOUR DETAILS
-# =====================================================================
-author_name = "First-name Last-name"
-author_email = "first.last@alumnos.upm.es"
-student_group = "Lab session X010203A"
-work_title = "Embedded Linux System with Buildroot for the Raspberry Pi 4"
-work_subtitle = "Acceleration and colour measurement with I2C sensors"
-repository = "https://github.com/USER/X010203A-rpi-name.surname"
-
-course_name = "Embedded Systems Design with Raspberry Pi"
-institution = "ETSI de Sistemas de Telecomunicación · Universidad Politécnica de Madrid"
-academic_year = "2026/27"
-
-# True  = show the "Instructions" boxes of the template (while you write)
-# False = hide them (the version you submit)
-show_instructions = True
-
-# =====================================================================
-#  Information taken from git (do not edit)
-# =====================================================================
+# Your details are in docs/project.py (shared with the slides)
 DOCS = pathlib.Path(__file__).resolve().parent
-REPO = DOCS.parent
+sys.path.insert(0, str(DOCS))
+from project import *  # noqa: E402,F401,F403
 
-
-def git(*args):
-    """Run git in the repository; return its output, or None if it fails."""
-    try:
-        return subprocess.run(["git", "-C", str(REPO), *args], check=True,
-                              capture_output=True, text=True).stdout.strip()
-    except (OSError, subprocess.CalledProcessError):
-        return None
-
-
-# Version of the report = version of the repository it was built from.
-# It ends in "-dirty" when there are uncommitted changes.
-git_version = git("describe", "--tags", "--always", "--dirty") or "draft (built without git)"
-git_date = git("log", "-1", "--format=%cs") or datetime.date.today().isoformat()
-
-# Lab tags: one substitution per lab, used as |tag-lab0| ... |tag-lab6| in the
-# text, and a table for the traceability appendix.
-lab_tags = {}
-for line in (git("for-each-ref", "--sort=creatordate",
-                 "--format=%(refname:short) %(creatordate:short)",
-                 "refs/tags/lab*") or "").splitlines():
-    tag, date = line.split()
-    commit = git("rev-list", "-n", "1", "--abbrev-commit", tag)
-    lab_tags[tag] = (commit, date)
-
-epilog = []
-for n in range(7):
-    tag = f"lab{n}"
-    if tag in lab_tags:
-        text = f"tag ``{tag}``, commit ``{lab_tags[tag][0]}``, {lab_tags[tag][1]}"
-    else:
-        text = f"tag ``{tag}``: :todo:`not in the repository yet`"
-    epilog.append(f".. |tag-{tag}| replace:: {text}")
-
+# Table of lab tags for the traceability appendix (docs/_generated/, not in git)
 generated = DOCS / "_generated"
 generated.mkdir(exist_ok=True)
 rows = [f"   * - ``{t}``\n     - ``{c}``\n     - {d}" for t, (c, d) in lab_tags.items()]
@@ -98,17 +45,8 @@ html_css_files = ["custom.css"]
 if show_instructions:
     tags.add("instructions")  # noqa: F821  (Sphinx defines "tags")
 
-# :todo:`text` marks what you still have to write (red in the HTML and the PDF)
-rst_prolog = """
-.. role:: todo
-   :class: todo
-"""
-rst_epilog = "\n".join(epilog) + f"""
-.. |git-version| replace:: ``{git_version}``
-.. |git-date| replace:: {git_date}
-.. |repository| replace:: {repository}
-.. |author| replace:: {author_name} ({author_email}), {student_group}
-"""
+rst_prolog = RST_PROLOG
+rst_epilog = rst_substitutions()
 
 numfig = True
 numfig_format = {

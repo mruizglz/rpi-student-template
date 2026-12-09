@@ -30,8 +30,9 @@ If you cloned without `--recurse-submodules`, `scripts/build.sh` fetches Buildro
 | `docs/` | **Your lab log and your report**, written with Sphinx (reStructuredText); builds a PDF |
 | `docs/lablog.rst` | Your lab log: write in it at the end of **every** session |
 | `docs/report/` | The chapters of the report |
-| `docs/conf.py` | Your details (name, group, title, repository) |
-| `latex/` | Your presentation in LaTeX (see `latex/README.md`) |
+| `docs/project.py` | Your details (name, group, title, repository), used by the report and the slides |
+| `slides/` | **Your presentation**, written with Sphinx (reveal.js): you present it from the browser |
+| `requirements.txt` | Python packages to build the report and the slides |
 | `.github/workflows/` | Automatic build of the PDFs (report and slides) |
 
 `output/` (build results) and `dl/` (downloads) are created by the build and are
@@ -56,11 +57,15 @@ Every image records which commit it was built from. On the board:
 cat /etc/upm-build-info
 ```
 
-## Lab log and report (Sphinx)
+## Lab log, report and slides (Sphinx)
 
-The lab log and the report are one Sphinx project in `docs/`, written in
-reStructuredText (`.rst`). It builds an HTML version, to read while you write, and
-the PDF that you submit.
+The lab log, the report and the presentation are written in reStructuredText
+(`.rst`) and built with Sphinx:
+
+| Folder | What | Build |
+| --- | --- | --- |
+| `docs/` | Lab log and report | HTML to read while you write, and the PDF you submit |
+| `slides/` | Presentation (about 10 slides) | HTML (reveal.js) that you present from the browser |
 
 Install the tools once (in a Python virtual environment):
 
@@ -68,25 +73,39 @@ Install the tools once (in a Python virtual environment):
 sudo apt install python3-venv
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r docs/requirements.txt
+pip install -r requirements.txt
 ```
 
 Build (run `source .venv/bin/activate` first in every new terminal):
 
 ```
-sphinx-build -b html docs docs/_build/html      # open docs/_build/html/index.html
-sphinx-build -M simplepdf docs docs/_build      # PDF in docs/_build/simplepdf/report.pdf
+sphinx-build -b html docs docs/_build/html                # report: open docs/_build/html/index.html
+sphinx-build -M simplepdf docs docs/_build                # report PDF: docs/_build/simplepdf/report.pdf
+sphinx-build -b revealjs slides slides/_build/revealjs    # slides: open slides/_build/revealjs/index.html
 ```
 
-- Put your details in `docs/conf.py` (section *YOUR DETAILS*).
+- Put your details in `docs/project.py` (section *YOUR DETAILS*): the report and
+  the slides take them from there.
 - Write in `docs/lablog.rst` at the end of every session, and commit it with your code.
-- The blue *Instructions* boxes explain what to write; text in red, written as
+- The *Instructions* boxes explain what to write; text in red, written as
   `` :todo:`...` ``, is still to be written. Before you submit, set
-  `show_instructions = False` in `docs/conf.py`.
+  `show_instructions = False` in `docs/project.py`.
 - Your screenshots go in `docs/figures/own/`; the course diagrams are in
-  `docs/figures/course/`.
-- The PDF shows the git version it was built from. The traceability appendix
-  lists your lab tags and includes your Buildroot configuration automatically.
+  `docs/figures/course/`. The slides use the same folders.
+- The PDFs show the git version they were built from. The traceability appendix
+  of the report lists your lab tags and includes your Buildroot configuration.
+
+### Presenting the slides
+
+Open `slides/_build/revealjs/index.html` in the browser and press **F** for full
+screen. Arrows move between slides; **S** opens the speaker view, with the notes
+you write with `.. revealjs-notes::` and a timer. Every title underlined with
+`-----` in `slides/index.rst` is a new slide.
+
+The **PDF of the slides** is made by GitHub Actions (with DeckTape) and is in the
+release of each tag. If you need it on your PC, open the slides with
+`index.html?print-pdf` at the end of the address and print them to PDF from the
+browser (Chrome works best).
 
 ## Wi-Fi password
 
@@ -99,7 +118,7 @@ to `wpa_supplicant.conf` in the same folder and fill it in. That file is in
 | Tag | When |
 | --- | --- |
 | `lab0` … `lab6` | At the end of each lab |
-| `submission` | Final submission: report (`docs/`) and presentation (`latex/`) |
+| `submission` | Final submission: report (`docs/`) and presentation (`slides/`) |
 
 ```
 git tag lab2
