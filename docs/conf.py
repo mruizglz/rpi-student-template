@@ -74,3 +74,51 @@ html_context = {
     "cover_footer": f"{course_name} · {institution}<br>"
                     f"{repository} · version {git_version} · {git_date}",
 }
+
+# =====================================================================
+#  Code documentation with Doxygen (no need to edit)
+# =====================================================================
+# When the HTML is built, Doxygen documents the code of src/ (settings in
+# the Doxyfile of the repository) and the result is copied to code/ in the
+# HTML output. Its warnings (for example, functions without a comment) are
+# written to docs/_build/doxygen/warnings.txt.
+import os
+import shutil
+import subprocess as _sp
+
+from sphinx.util import logging as _logging
+
+_log = _logging.getLogger("doxygen")
+
+
+def _run_doxygen(app):
+    if app.builder.name != "html":
+        return
+    if shutil.which("doxygen") is None:
+        _log.warning("doxygen is not installed: no code documentation "
+                     "(sudo apt install doxygen)")
+        return
+    out = REPO / "docs" / "_build" / "doxygen"
+    shutil.rmtree(out, ignore_errors=True)
+    out.mkdir(parents=True)
+    env = dict(os.environ, DOXYGEN_PROJECT=work_title, DOXYGEN_VERSION=git_version)
+    result = _sp.run(["doxygen", "Doxyfile"], cwd=REPO, env=env,
+                     capture_output=True, text=True)
+    if result.returncode != 0:
+        _log.warning("doxygen failed: %s", result.stderr.strip())
+        return
+    warnings = out / "warnings.txt"
+    n = len(warnings.read_text().splitlines()) if warnings.exists() else 0
+    _log.info("Doxygen: code documentation built, %d warning(s) in %s",
+              n, warnings.relative_to(REPO))
+
+
+def _copy_doxygen(app, exception):
+    html = REPO / "docs" / "_build" / "doxygen" / "html"
+    if exception is None and app.builder.name == "html" and html.is_dir():
+        shutil.copytree(html, pathlib.Path(app.outdir) / "code", dirs_exist_ok=True)
+
+
+def setup(app):
+    app.connect("builder-inited", _run_doxygen)
+    app.connect("build-finished", _copy_doxygen)

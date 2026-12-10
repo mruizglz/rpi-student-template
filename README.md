@@ -32,7 +32,8 @@ If you cloned without `--recurse-submodules`, `scripts/build.sh` fetches Buildro
 | `docs/project.py` | Your details (name, group, title, repository), used by the report and the slides |
 | `slides/` | **Your presentation**, written with Sphinx (reveal.js): you present it from the browser |
 | `requirements.txt` | Python packages to build the report and the slides |
-| `.github/workflows/` | Automatic build of the PDFs (report and slides) |
+| `Doxyfile` | Settings of the code documentation (Doxygen) |
+| `.github/workflows/` | Automatic build of the PDFs, the code documentation and the cppcheck report |
 
 `output/` (build results) and `dl/` (downloads) are created by the build and are
 never committed: everything in them can be rebuilt from what is in git.
@@ -105,6 +106,51 @@ The **PDF of the slides** is made by GitHub Actions (with DeckTape) and is in th
 release of each tag. If you need it on your PC, open the slides with
 `index.html?print-pdf` at the end of the address and print them to PDF from the
 browser (Chrome works best).
+
+## Code documentation (Doxygen) and code checks (cppcheck)
+
+**Comment your code for Doxygen.** Every file starts with a `/** @file ... */`
+comment (Doxygen ignores files without it), and every function, constant and
+`struct` that other files use gets a `/** ... */` comment, usually in the `.h`:
+
+```c
+/**
+ * @file mpu6000.h
+ * @brief Access to the MPU-6000 accelerometer over I2C.
+ * @author First-name Last-name
+ */
+
+#define MPU_ADDR 0x68   /**< I2C address of the sensor (AD0 low). */
+
+/**
+ * @brief Reads the three axes of the accelerometer.
+ *
+ * @param fd       File descriptor of /dev/i2c-1.
+ * @param[out] g   Acceleration of X, Y and Z, in g.
+ * @return 0 on success, -1 if the I2C transaction fails.
+ */
+int mpu_read_accel(int fd, double g[3]);
+```
+
+The documentation is built with the HTML of the report: install Doxygen once
+(`sudo apt install doxygen`), run `sphinx-build -b html docs docs/_build/html`
+and follow the link *Documentation of the code (Doxygen)* of the report. The
+`Doxyfile` has the settings; you do not need to change it. Functions without a
+comment are listed in `docs/_build/doxygen/warnings.txt`.
+
+**Check your code with cppcheck**, a static analyser that finds mistakes such
+as reading out of an array or forgetting to free memory, without running the
+program:
+
+```
+sudo apt install cppcheck
+cppcheck --enable=warning,style,performance,portability --inline-suppr src
+```
+
+**On GitHub**, every push runs both tools. In the page of the run (*Actions*)
+the summary shows the cppcheck findings, and *Artifacts* has a zip with the
+PDFs, the code documentation and the cppcheck report (text and HTML). For a
+tag, the same files are in its *Release*.
 
 ## Wi-Fi password
 

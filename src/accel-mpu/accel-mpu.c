@@ -1,8 +1,13 @@
-/*
- * accel-mpu: show the 3-axis acceleration of an MPU-6000/6050 every 3 s.
- * Lab 1. Complete the parts marked TODO using the sensor's register map.
+/**
+ * @file accel-mpu.c
+ * @brief Shows the 3-axis acceleration of an MPU-6000/6050 every 3 s.
+ * @author First-name Last-name
  *
+ * Lab 1. Complete the parts marked TODO using the sensor's register map.
  * Build on the Raspberry Pi with "make"; see the Makefile for other options.
+ *
+ * The comments that start with slash-star-star are read by Doxygen, which
+ * builds the code documentation (see the README of the repository).
  */
 #include <errno.h>
 #include <fcntl.h>
@@ -14,10 +19,16 @@
 #include <sys/ioctl.h>
 #include <unistd.h>
 
-#define I2C_BUS   "/dev/i2c-1"  /* I2C bus on the 40-pin header */
-#define MPU_ADDR  0x68          /* sensor address; check it with i2cdetect -y 1 */
-#define PERIOD_S  3
+#define I2C_BUS   "/dev/i2c-1"  /**< I2C bus on the 40-pin header. */
+#define MPU_ADDR  0x68          /**< Sensor address; check it with i2cdetect -y 1. */
+#define PERIOD_S  3             /**< Time between two readings, in seconds. */
 
+/**
+ * @brief Opens the I2C bus and prints the acceleration every PERIOD_S seconds.
+ *
+ * @return EXIT_FAILURE if the bus cannot be opened or the sensor does not
+ *         answer; it does not return otherwise.
+ */
 int main(void)
 {
 	int fd = open(I2C_BUS, O_RDWR);

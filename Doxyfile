@@ -1,0 +1,23 @@
+# Doxygen configuration: documentation of the code in src/.
+#
+# You do not need to run doxygen by hand: "sphinx-build -b html docs
+# docs/_build/html" runs it and puts the result in docs/_build/html/code/.
+# The project name and the version are taken from docs/project.py and git.
+
+PROJECT_NAME           = "$(DOXYGEN_PROJECT)"
+PROJECT_NUMBER         = "$(DOXYGEN_VERSION)"
+INPUT                  = src
+RECURSIVE              = YES
+FILE_PATTERNS          = *.c *.h *.cpp *.hpp
+EXCLUDE_PATTERNS       = */build/*
+OUTPUT_DIRECTORY       = docs/_build/doxygen
+OPTIMIZE_OUTPUT_FOR_C  = YES
+JAVADOC_AUTOBRIEF      = YES
+EXTRACT_STATIC         = YES
+SOURCE_BROWSER         = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+HAVE_DOT               = NO
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_LOGFILE           = docs/_build/doxygen/warnings.txt

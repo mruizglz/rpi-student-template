@@ -15,6 +15,10 @@ Data acquisition application
       ``.. literalinclude:: ../../src/accel-mpu/accel-mpu.c`` with ``:lines:``
       to choose the lines.
 
+      The reference of every function (parameters and return values) is
+      built by Doxygen from the comments of your code: link to it instead of
+      copying it here, and use this chapter to explain the design.
+
 Design
 ------
 

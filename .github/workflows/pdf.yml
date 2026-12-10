@@ -1,17 +1,21 @@
-name: Report and slides
+name: Report, slides and code checks
 
-# Builds the report and lab log (docs/) and the slides (slides/), both with
-# Sphinx, on every change. The slides PDF is made with DeckTape from the
-# reveal.js HTML. On a lab* or submission* tag it also publishes both PDFs in a
-# GitHub Release, named after the tag, so each submitted PDF matches exactly one
-# commit.
+# On every change:
+# - builds the report and lab log (docs/) and the slides (slides/) with Sphinx;
+#   the slides PDF is made with DeckTape from the reveal.js HTML;
+# - documents the code of src/ with Doxygen (run by Sphinx, see docs/conf.py);
+# - checks the code of src/ with cppcheck (static analysis).
+# The results can be downloaded from the run (Actions -> the run -> Artifacts).
+# On a lab* or submission* tag they are also published in a GitHub Release,
+# named after the tag, so each file matches exactly one commit.
 on:
   push:
     branches: [main]
-    paths: ['docs/**', 'slides/**', 'br2-external/**', 'requirements.txt', '.github/workflows/pdf.yml']
+    paths: ['docs/**', 'slides/**', 'src/**', 'br2-external/**', 'Doxyfile',
+            'requirements.txt', '.github/workflows/pdf.yml']
     tags: ['lab*', 'submission*']
   pull_request:
-    paths: ['docs/**', 'slides/**']
+    paths: ['docs/**', 'slides/**', 'src/**', 'Doxyfile']
   workflow_dispatch:
 
 permissions:
@@ -24,7 +28,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0        # full history and tags, needed by git describe
-          submodules: false     # Buildroot is not needed to build the PDFs
+          submodules: false     # Buildroot is not needed here
 
       - uses: actions/setup-python@v5
         with:
@@ -32,11 +36,18 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
 
-      - name: Install Sphinx
-        run: pip install -r requirements.txt
+      - name: Install Sphinx, Doxygen and cppcheck
+        run: |
+          pip install -r requirements.txt
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends doxygen cppcheck
 
-      # ---------------------------------------------------- report
-      - name: Build the report (HTML check and PDF)
+      - name: Version
+        id: v
+        run: echo "version=$(git describe --tags --always --dirty)" >> "$GITHUB_OUTPUT"
+
+      # ---------------------------------------------------- report (+ Doxygen)
+      - name: Build the report (HTML with the code documentation, and PDF)
         run: |
           sphinx-build -W --keep-going -n -b html docs docs/_build/html
           sphinx-build -M simplepdf docs docs/_build
@@ -59,25 +70,47 @@ jobs:
             --chrome-path "$(command -v google-chrome)" --chrome-arg=--no-sandbox \
             "file://$PWD/slides/_build/revealjs/index.html" slides/_build/slides.pdf
 
-      # ---------------------------------------------------- publish
-      - name: Name the PDFs after the version
-        id: names
+      # ---------------------------------------------------- cppcheck
+      # The findings do not stop the workflow: download the report and fix them.
+      - name: Static analysis with cppcheck
         run: |
-          v="$(git describe --tags --always --dirty)"
+          mkdir -p cppcheck
+          opts="--enable=warning,style,performance,portability --inline-suppr --quiet"
+          cppcheck $opts --template='{file}:{line}: {severity}: {message} [{id}]' \
+            --output-file=cppcheck/cppcheck-report.txt src
+          cppcheck $opts --xml --output-file=cppcheck/cppcheck.xml src
+          cppcheck-htmlreport --file=cppcheck/cppcheck.xml --source-dir=. \
+            --report-dir=cppcheck/html --title="cppcheck ${{ steps.v.outputs.version }}"
+          n=$(grep -c ': ' cppcheck/cppcheck-report.txt || true)
+          {
+            echo "### cppcheck: $n finding(s)"
+            echo
+            echo '```'
+            cat cppcheck/cppcheck-report.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # ---------------------------------------------------- publish
+      - name: Name the files after the version
+        run: |
+          v="${{ steps.v.outputs.version }}"
           mkdir -p out
           cp docs/_build/simplepdf/report.pdf "out/report-$v.pdf"
           cp slides/_build/slides.pdf "out/slides-$v.pdf"
-          echo "version=$v" >> "$GITHUB_OUTPUT"
+          cp cppcheck/cppcheck-report.txt "out/cppcheck-$v.txt"
+          (cd cppcheck/html && zip -qr "../../out/cppcheck-html-$v.zip" .)
+          (cd docs/_build/doxygen/html && zip -qr "../../../../out/code-doc-$v.zip" .)
+          cp docs/_build/doxygen/warnings.txt "out/doxygen-warnings-$v.txt"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: pdf-${{ steps.names.outputs.version }}
-          path: out/*.pdf
+          name: results-${{ steps.v.outputs.version }}
+          path: out/*
           if-no-files-found: error
 
-      - name: Publish PDFs in the tag's release
+      - name: Publish the files in the tag's release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: out/*.pdf
+          files: out/*
           fail_on_unmatched_files: true

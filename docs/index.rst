@@ -49,3 +49,11 @@
    :caption: Appendix
 
    traceability
+
+.. only:: builder_html
+
+   .. rubric:: Code documentation
+
+   `Documentation of the code (Doxygen) <code/index.html>`_, built from the
+   ``/** ... */`` comments of ``src/``. Doxygen's warnings, such as functions
+   without a comment, are in ``docs/_build/doxygen/warnings.txt``.
