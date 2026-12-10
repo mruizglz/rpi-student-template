@@ -56,7 +56,7 @@ for _line in (git("for-each-ref", "--sort=creatordate",
 def rst_substitutions():
     """reStructuredText substitutions shared by the report and the slides."""
     lines = []
-    for n in range(7):
+    for n in range(5):
         tag = f"lab{n}"
         if tag in lab_tags:
             text = f"tag ``{tag}``, commit ``{lab_tags[tag][0]}``, {lab_tags[tag][1]}"

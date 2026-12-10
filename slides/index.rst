@@ -171,10 +171,10 @@ Everything presented is in |repository|.
 
    * - Version of these slides
      - |git-version|
-   * - Lab 5
-     - |tag-lab5|
-   * - Lab 6
-     - |tag-lab6|
+   * - Lab 3
+     - |tag-lab3|
+   * - Lab 4
+     - |tag-lab4|
 
 .. container:: title-slide
 

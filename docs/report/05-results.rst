@@ -29,8 +29,8 @@ Tests and results
    * - Sensor reading at rest
      - About 1 g on the vertical axis
      - :todo:`result`
-   * - Application starts at boot
-     - Starts with no user action
+   * - IoT client and server
+     - Data and statistics every 10 s
      - :todo:`result`
 
 :todo:`discuss the results of` :numref:`tab-tests`.

@@ -29,20 +29,20 @@ Lab 0: shell and git
 :What I did: :todo:`what you learned from the add, commit, push workflow.`
 :Traceability: |tag-lab0|
 
-Lab 1: Raspberry Pi OS and the sensors
---------------------------------------
+Lab 1: Raspberry Pi OS and the accelerometer
+--------------------------------------------
 
 :Goal: :todo:`goal of the lab.`
-:What I did: :todo:`how you enabled the I2C bus and checked the sensors.`
+:What I did: :todo:`how you enabled the I2C bus and checked the accelerometer.`
 
 .. code-block:: console
-   :caption: Detecting the sensors on bus 1.
+   :caption: Detecting the accelerometer on bus 1.
    :name: lst-i2cdetect
 
    $ i2cdetect -y 1
    # paste here the real output from your board
 
-:Evidence: :todo:`explain` :numref:`lst-i2cdetect`: :todo:`at which addresses the sensors appear and why.`
+:Evidence: :todo:`explain` :numref:`lst-i2cdetect`: :todo:`at which address the sensor appears and why.`
 :Traceability: |tag-lab1|
 
 Lab 2: first Buildroot image
@@ -61,11 +61,11 @@ Lab 2: first Buildroot image
 :Evidence: :todo:`describe what` :numref:`fig-lab2-boot` :todo:`shows.`
 :Traceability: |tag-lab2|
 
-Lab 3: customisation and networking
------------------------------------
+Lab 3: networking and kernel configuration
+------------------------------------------
 
 :Goal: :todo:`goal of the lab.`
-:What I did: :todo:`each configuration change and its commit. Show at least one git diff of the defconfig.`
+:What I did: :todo:`each configuration change and its commit. Show at least one git diff of the defconfig, and the kernel option you changed in linux.fragment, why, and how you checked it was enabled.`
 
 .. code-block:: diff
    :caption: A defconfig change seen with git diff.
@@ -89,17 +89,3 @@ Lab 4: cross-compilation and debugging
    Remote debugging session in VS Code. :todo:`replace the image with figures/own/lab4-debugging.png`
 
 :Traceability: |tag-lab4|
-
-Lab 5: the application as a Buildroot package
----------------------------------------------
-
-:Goal: :todo:`goal of the lab.`
-:What I did: :todo:`explain your accel-mpu.mk recipe line by line.`
-:Traceability: |tag-lab5|
-
-Lab 6: kernel configuration
----------------------------
-
-:Goal: :todo:`goal of the lab.`
-:What I did: :todo:`which kernel option you changed, why, and how you checked it was enabled.`
-:Traceability: |tag-lab6|

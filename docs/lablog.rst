@@ -40,23 +40,17 @@ Lab 0 log: shell and git
 :Failed: :todo:`what did not work (copy the error message).`
 :Fix: :todo:`how you solved it, or what you will try next.`
 
-Lab 1 log: Raspberry Pi OS and the sensors
-------------------------------------------
+Lab 1 log: Raspberry Pi OS and the accelerometer
+------------------------------------------------
 
 Lab 2 log: first Buildroot image
 --------------------------------
 
-Lab 3 log: customisation and networking
----------------------------------------
+Lab 3 log: networking and kernel configuration
+----------------------------------------------
 
 Lab 4 log: cross-compilation and debugging
 ------------------------------------------
 
-Lab 5 log: the application as a Buildroot package
--------------------------------------------------
-
-Lab 6 log: kernel configuration
--------------------------------
-
-IoT application log
--------------------
+IoT project log: colour sensor and IoT application
+--------------------------------------------------

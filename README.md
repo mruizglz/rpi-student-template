@@ -22,7 +22,6 @@ If you cloned without `--recurse-submodules`, `scripts/build.sh` fetches Buildro
 | `br2-external/` | **Your** Buildroot customisation (everything you change goes here) |
 | `br2-external/configs/upm_rpi4_defconfig` | The system configuration. `scripts/build.sh` saves `menuconfig` changes here |
 | `br2-external/board/upm-rpi4/` | `config.txt` for the boot partition, `linux.fragment` (kernel changes), `post-build.sh`, `rootfs-overlay/` (files copied to the root filesystem) |
-| `br2-external/package/accel-mpu/` | Buildroot package for your program (Lab 5) |
 | `src/accel-mpu/` | Your Lab 1 program: reads the accelerometer over I2C |
 | `scripts/build.sh` | Runs Buildroot with the right options and saves the configuration |
 | `scripts/flash.sh` | Writes the image to a micro-SD card with safety checks |
@@ -117,7 +116,7 @@ to `wpa_supplicant.conf` in the same folder and fill it in. That file is in
 
 | Tag | When |
 | --- | --- |
-| `lab0` … `lab6` | At the end of each lab |
+| `lab0` … `lab4` | At the end of each lab |
 | `submission` | Final submission: report (`docs/`) and presentation (`slides/`) |
 
 ```
